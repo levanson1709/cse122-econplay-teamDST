@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý người dùng | EconPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="admin-user-management-page" data-page="admin-users" data-role-only="admin">
+  <div data-component="header"></div>
+  <main class="container student-workspace">
+    <a class="text-link" href="admin-dashboard.html">← Dashboard quản trị</a>
+    <p class="eyebrow page-eyebrow">Tài khoản hệ thống</p>
+    <h1 class="workspace-title">Quản lý <span>người dùng</span></h1>
+    <p class="workspace-intro">Tìm kiếm tài khoản, cập nhật vai trò và bật/tắt quyền truy cập.</p>
+    <section class="workspace-panel">
+      <div class="admin-toolbar">
+        <input id="user-search" type="search" placeholder="Tìm theo tên hoặc email" aria-label="Tìm người dùng">
+        <select id="user-role-filter" aria-label="Lọc theo vai trò"><option value="">Tất cả vai trò</option><option value="student">Sinh viên</option><option value="teacher">Giảng viên</option><option value="admin">Quản trị viên</option></select>
+        <select id="user-status-filter" aria-label="Lọc theo trạng thái"><option value="">Tất cả trạng thái</option><option value="active">Đang hoạt động</option><option value="inactive">Đã tạm khóa</option></select>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table admin-user-table">
+          <thead><tr><th>Họ tên</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+          <tbody id="user-table-body"></tbody>
+        </table>
+      </div>
+      <p class="empty-state" id="user-empty" hidden>Không tìm thấy người dùng phù hợp.</p>
+      <p class="form-message" id="user-feedback" aria-live="polite"></p>
+    </section>
+  </main>
+  <div data-component="footer"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cấu hình hệ thống | EconPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="admin-config-page" data-page="admin-config" data-role-only="admin">
+  <div data-component="header"></div>
+  <main class="container student-workspace config-workspace">
+    <a class="text-link" href="admin-dashboard.html">← Dashboard quản trị</a>
+    <p class="eyebrow page-eyebrow">Tùy chỉnh nền tảng</p>
+    <h1 class="workspace-title">Cấu hình <span>hệ thống</span></h1>
+    <p class="workspace-intro">Các tùy chọn được lưu trên thiết bị hiện tại.</p>
+    <section class="workspace-panel">
+      <form id="config-form" class="editor-form config-form">
+        <label for="site-name">Tên website</label>
+        <input id="site-name" name="siteName" required maxlength="80">
+        <label for="site-announcement">Thông báo</label>
+        <textarea id="site-announcement" name="announcement" rows="4" placeholder="Thông báo hiển thị cho người học"></textarea>
+        <label for="default-topic">Chủ đề học mặc định</label>
+        <select id="default-topic" name="defaultTopic"><option value="Cung và cầu">Cung và cầu</option><option value="Kinh tế vi mô">Kinh tế vi mô</option><option value="Kinh tế vĩ mô">Kinh tế vĩ mô</option></select>
+        <label class="toggle-row" for="maintenance-mode"><input id="maintenance-mode" name="maintenanceMode" type="checkbox"><span>Chế độ bảo trì (chỉ lưu cấu hình demo)</span></label>
+        <p class="form-message" id="config-feedback" aria-live="polite"></p>
+        <button class="button button-primary" type="submit">Lưu cấu hình</button>
+      </form>
+    </section>
+  </main>
+  <div data-component="footer"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

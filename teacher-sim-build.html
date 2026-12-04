@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xây dựng mô phỏng | EconPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="teacher-sim-build-page" data-page="teacher-simulations" data-role-only="teacher">
+  <div data-component="header"></div>
+  <main class="container student-workspace">
+    <a class="text-link" href="teacher-dashboard.html">← Dashboard giảng viên</a>
+    <p class="eyebrow page-eyebrow">Phòng thiết kế</p>
+    <h1 class="workspace-title">Xây dựng <span>mô phỏng</span></h1>
+    <p class="workspace-intro">Tạo kịch bản mô phỏng để người học khám phá thay đổi của thị trường.</p>
+    <div class="workspace-grid teacher-manage-grid">
+      <section class="workspace-panel">
+        <p class="eyebrow">Thông tin mô phỏng</p>
+        <form id="simulation-form" class="editor-form">
+          <input type="hidden" name="id">
+          <label for="simulation-title">Tên mô phỏng</label><input id="simulation-title" name="title" required>
+          <label for="simulation-description">Mô tả</label><textarea id="simulation-description" name="description" rows="3" required></textarea>
+          <label for="simulation-type">Loại chính sách</label>
+          <select id="simulation-type" name="type"><option value="tax">Thuế</option><option value="subsidy">Trợ cấp</option><option value="ceiling">Giá trần</option><option value="floor">Giá sàn</option></select>
+          <label for="simulation-demand">Hàm cầu</label><input id="simulation-demand" name="demand" value="Qd = 100 − 2P" required>
+          <label for="simulation-supply">Hàm cung</label><input id="simulation-supply" name="supply" value="Qs = 20 + 2P" required>
+          <label for="simulation-explanation">Giải thích</label><textarea id="simulation-explanation" name="explanation" rows="3" required></textarea>
+          <p class="form-message error" data-form-message role="alert"></p>
+          <div class="form-actions"><button class="button button-primary" id="simulation-submit" type="submit">Lưu mô phỏng</button><button class="button button-ghost" id="simulation-cancel-edit" type="button" hidden>Hủy chỉnh sửa</button></div>
+          <button class="text-link preview-builder" id="simulation-preview" type="button">Xem trước mô phỏng ↗</button>
+        </form>
+      </section>
+      <section class="workspace-panel">
+        <p class="eyebrow">Thư viện kịch bản</p><h2>Mô phỏng đã tạo</h2>
+        <div id="simulation-list" class="builder-list"></div>
+        <p class="empty-state" id="simulation-empty" hidden>Chưa có mô phỏng nào.</p>
+      </section>
+    </div>
+  </main>
+  <div data-component="footer"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

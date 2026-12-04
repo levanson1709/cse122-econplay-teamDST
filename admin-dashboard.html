@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản trị EconPlay | Tổng quan</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="admin-dashboard-page" data-page="admin-dashboard" data-role-only="admin">
+  <div data-component="header"></div>
+  <main class="container student-workspace">
+    <p class="eyebrow">Trung tâm quản trị</p>
+    <h1 class="workspace-title">Tổng quan <span>EconPlay.</span></h1>
+    <p class="workspace-intro">Theo dõi người dùng và nội dung trên dữ liệu mock đang lưu trong trình duyệt.</p>
+    <section class="result-overview" id="admin-stats"></section>
+    <div class="teacher-link-grid admin-shortcuts">
+      <a class="teacher-link-card" href="admin-user-management.html"><span>01</span><h3>Người dùng</h3><p>Tìm kiếm, chỉnh sửa vai trò và trạng thái tài khoản.</p><b>Quản lý →</b></a>
+      <a class="teacher-link-card" href="admin-config.html"><span>02</span><h3>Cấu hình</h3><p>Cập nhật tên website, thông báo và tùy chọn học tập.</p><b>Mở cấu hình →</b></a>
+    </div>
+    <section class="workspace-panel admin-summary-panel">
+      <div class="panel-heading"><div><p class="eyebrow">Phân bố tài khoản</p><h2>Người dùng theo vai trò</h2></div></div>
+      <div id="admin-role-breakdown" class="role-breakdown"></div>
+    </section>
+  </main>
+  <div data-component="footer"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

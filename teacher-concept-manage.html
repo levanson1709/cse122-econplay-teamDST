@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý khái niệm | EconPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="teacher-concept-manage-page" data-page="teacher-concepts" data-role-only="teacher">
+  <div data-component="header"></div>
+  <main class="container student-workspace">
+    <a class="text-link" href="teacher-dashboard.html">← Dashboard giảng viên</a>
+    <p class="eyebrow page-eyebrow">Thư viện nội dung</p>
+    <h1 class="workspace-title">Quản lý <span>khái niệm</span></h1>
+    <p class="workspace-intro">Tạo và cập nhật khái niệm để đưa vào hành trình học tập.</p>
+    <div class="workspace-grid teacher-manage-grid">
+      <section class="workspace-panel">
+        <p class="eyebrow">Biên tập nội dung</p>
+        <h2 id="concept-form-title">Tạo khái niệm</h2>
+        <form id="concept-form" class="editor-form">
+          <input type="hidden" name="id">
+          <label for="concept-title">Tiêu đề</label>
+          <input id="concept-title" name="title" required maxlength="100">
+          <label for="concept-topic">Chủ đề</label>
+          <select id="concept-topic" name="topicId" data-topic-select></select>
+          <label for="concept-description">Mô tả</label>
+          <textarea id="concept-description" name="description" rows="3" required></textarea>
+          <label for="concept-formula">Công thức</label>
+          <input id="concept-formula" name="formula" required>
+          <label for="concept-example">Ví dụ</label>
+          <textarea id="concept-example" name="example" rows="3"></textarea>
+          <p class="form-message error" data-form-message role="alert"></p>
+          <div class="form-actions"><button class="button button-primary" type="submit">Lưu khái niệm</button><button class="button button-ghost" id="concept-cancel-edit" type="button" hidden>Hủy chỉnh sửa</button></div>
+        </form>
+      </section>
+      <section class="workspace-panel">
+        <div class="panel-heading"><div><p class="eyebrow">Nội dung đã lưu</p><h2>Danh sách khái niệm</h2></div></div>
+        <div class="filter-row">
+          <input id="concept-search" type="search" placeholder="Tìm khái niệm…" aria-label="Tìm khái niệm">
+          <select id="concept-topic-filter" aria-label="Lọc theo chủ đề"></select>
+        </div>
+        <div class="table-scroll"><table class="data-table"><thead><tr><th>Tiêu đề</th><th>Chủ đề</th><th>Công thức</th><th>Thao tác</th></tr></thead><tbody id="concept-table-body"></tbody></table></div>
+        <p class="empty-state" id="concept-empty" hidden>Chưa có khái niệm phù hợp.</p>
+      </section>
+    </div>
+  </main>
+  <div data-component="footer"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

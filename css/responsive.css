@@ -1,0 +1,74 @@
+@media (max-width: 900px) {
+  .container { width: min(100% - 40px, 680px); }
+  .main-nav, .header-actions { display: none; }
+  .mobile-menu { display: block; }
+  .site-header { height: 70px; }
+  .hero { grid-template-columns: 1fr; gap: 55px; padding-top: 62px; padding-bottom: 90px; }
+  .hero-visual { max-width: 610px; margin: auto; width: 100%; }
+  .topic-grid { grid-template-columns: repeat(2, 1fr); }
+  .visitor-preview-page .preview-layout { grid-template-columns: 1fr; }
+  .visitor-preview-page .control-panel { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  .visitor-preview-page .control-panel .eyebrow, .visitor-preview-page .control-panel h2, .visitor-preview-page .control-panel label, .visitor-preview-page .control-panel input, .visitor-preview-page .control-panel .button-wide { grid-column: 1 / -1; }
+  .visitor-preview-page .metric-list, .visitor-preview-page .control-hint { grid-column: 1 / -1; }
+  .about-page .about-layout, .about-page .about-bottom { gap: 45px; }
+  .about-page .about-layout, .about-page .about-bottom { grid-template-columns: 1fr 1fr; }
+  .main-nav.open { display: flex; position: absolute; top: 70px; left: 0; right: 0; background: var(--color-bg); padding: 20px; flex-direction: column; align-items: start; margin: 0; border-bottom: 1px solid var(--color-line); gap: 15px; }
+  .header-actions.open { display: flex; position: absolute; top: 230px; left: 0; right: 0; background: var(--color-bg); padding: 0 20px 20px; margin: 0; border-bottom: 1px solid var(--color-line); justify-content: flex-start; }
+  .workspace-grid { grid-template-columns: 1fr; }
+  .teacher-link-grid { grid-template-columns: repeat(2, 1fr); }
+  .teacher-concept-manage-page .teacher-manage-grid, .teacher-sim-build-page .teacher-manage-grid, .teacher-exercise-build-page .teacher-manage-grid { grid-template-columns: 1fr; }
+  .admin-user-management-page .admin-toolbar { grid-template-columns: 1fr 1fr; }
+  .admin-user-management-page .admin-toolbar input { grid-column: 1 / -1; }
+  .student-lesson-page .lesson-shell { grid-template-columns:210px minmax(0,1fr); }
+  .student-lesson-page .lesson-toc { display:none; }
+}
+
+@media (max-width: 600px) {
+  .container { width: calc(100% - 32px); }
+  .hero h1, .page-hero h1 { font-size: 42px; }
+  .hero-text { font-size: 16px; }
+  .hero-proof { flex-wrap: wrap; line-height: 1.5; }
+  .proof-divider { display: none; }
+  .floating-note { left: 8px; bottom: -28px; }
+  .section { padding-top: 75px; padding-bottom: 75px; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .about-page .value-grid, .visitor-preview-page .mini-feature-grid { grid-template-columns: 1fr; }
+  .feature-card { min-height: 0; }
+  .row-heading { align-items: start; gap: 20px; flex-direction: column; }
+  .topic-grid { grid-template-columns: 1fr; }
+  .cta-inner { align-items: start; flex-direction: column; }
+  .about-page .about-layout, .about-page .about-bottom { grid-template-columns: 1fr; padding-top: 55px; }
+  .about-page .about-layout { gap: 25px; }
+  .about-page .about-copy { font-size: 16px; }
+  .visitor-preview-page .preview-panel, .visitor-preview-page .control-panel { padding: 18px; }
+  .visitor-preview-page .control-panel { display: block; }
+  .visitor-preview-page .control-panel .metric-list { margin-top: 20px; }
+  .visitor-preview-page .chart-legend { gap: 10px; font-size: 10px; }
+  .login-page .auth-card, .register-page .auth-card { padding: 30px 22px; }
+  .login-page .auth-page, .register-page .auth-page { padding-top: 24px; }
+  .footer-inner { align-items: start; gap: 16px; flex-direction: column; }
+  .footer-links { flex-wrap: wrap; }
+  .graph-card { padding: 16px 12px; }
+  .graph-legend { gap: 8px; }
+  .graph-legend strong { width: 100%; margin-left: 0; }
+  .page-hero { padding-top: 70px; padding-bottom: 58px; }
+  .student-workspace { padding-top: 38px; }
+  .workspace-panel { padding: 19px; }
+  .result-overview { grid-template-columns: 1fr; }
+  .workspace-next { align-items: stretch; flex-direction: column; }
+  .exercise-panel { padding: 22px 18px; }
+  .panel-heading h2 { font-size: 21px; }
+  .bar-row { grid-template-columns: 95px 1fr 40px; }
+  .teacher-link-grid { grid-template-columns: 1fr; }
+  .filter-row { grid-template-columns: 1fr; }
+  .builder-item { flex-direction: column; }
+  .admin-user-management-page .admin-toolbar { grid-template-columns: 1fr; }
+  .admin-user-management-page .admin-toolbar input { grid-column: auto; }
+  .admin-dashboard-page .role-row { grid-template-columns: 95px 1fr 28px; gap: 8px; }
+  .student-courses-page .course-grid { grid-template-columns:1fr; }
+  .student-course-page .chapter-accordion summary { grid-template-columns:1fr auto; }
+  .student-course-page .chapter-accordion summary>span { grid-column:1/-1; }
+  .student-lesson-page .lesson-shell { display:block; padding:20px 16px 55px; }
+  .student-lesson-page .lesson-sidebar { position:static; max-height:none; margin-bottom:22px; }
+  .student-lesson-page .lesson-navigation { flex-direction:column; }
+}

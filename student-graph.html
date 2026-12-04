@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biểu đồ cung cầu | EconPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="student-graph-page" data-page="student-graph" data-student-only="true">
+  <div data-component="header"></div>
+  <main class="container student-workspace">
+    <p class="eyebrow">Phòng thực hành · Vi mô</p>
+    <h1 class="workspace-title">Biểu đồ <span>cung và cầu</span></h1>
+    <p class="workspace-intro">Điều chỉnh các hệ số để xem giá và lượng cân bằng thay đổi như thế nào.</p>
+    <div class="workspace-grid">
+      <section class="workspace-panel graph-panel" aria-labelledby="graph-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Mô hình tuyến tính</p><h2 id="graph-title">Cân bằng thị trường</h2></div>
+          <span class="live-badge"><i></i> Đang tính</span>
+        </div>
+        <div class="equilibrium-chart">
+          <svg id="equilibrium-graph" viewBox="0 0 640 380" role="img" aria-label="Biểu đồ tương tác cung cầu">
+            <g id="graph-grid"></g>
+            <g id="graph-axes"></g>
+            <path id="graph-demand" class="demand-line"></path>
+            <path id="graph-supply" class="supply-line"></path>
+            <line id="graph-guide-x" class="guide-line"></line>
+            <line id="graph-guide-y" class="guide-line"></line>
+            <circle id="graph-equilibrium" class="equilibrium-point" r="7"></circle>
+            <text id="graph-price-label" class="axis-label"></text>
+            <text id="graph-quantity-label" class="axis-label"></text>
+            <text x="18" y="24" class="axis-label">Giá (P)</text>
+            <text x="570" y="365" class="axis-label">Sản lượng (Q)</text>
+            <text x="535" y="76" class="curve-label supply-label">S</text>
+            <text x="535" y="310" class="curve-label demand-label">D</text>
+          </svg>
+        </div>
+        <div class="equilibrium-results" aria-live="polite">
+          <div><span>Giá cân bằng (P*)</span><strong id="equilibrium-price">—</strong></div>
+          <div><span>Sản lượng cân bằng (Q*)</span><strong id="equilibrium-quantity">—</strong></div>
+        </div>
+      </section>
+      <aside class="workspace-panel parameter-panel">
+        <p class="eyebrow">Tham số thị trường</p>
+        <h2>Định nghĩa đường cung cầu</h2>
+        <p class="formula-note">Qd = a − bP <span>Qs = c + dP</span></p>
+        <form id="graph-parameters" class="parameter-form">
+          <label for="parameter-a">a <small>Quy mô cầu</small></label>
+          <input id="parameter-a" name="a" type="number" min="0" step="1" value="100">
+          <label for="parameter-b">b <small>Độ dốc cầu</small></label>
+          <input id="parameter-b" name="b" type="number" min="0.01" step="0.1" value="2">
+          <label for="parameter-c">c <small>Cung ban đầu</small></label>
+          <input id="parameter-c" name="c" type="number" min="0" step="1" value="20">
+          <label for="parameter-d">d <small>Độ dốc cung</small></label>
+          <input id="parameter-d" name="d" type="number" min="0.01" step="0.1" value="2">
+          <p id="graph-error" class="form-message error" role="alert"></p>
+        </form>
+        <div class="concept-note"><strong>Điều gì đang xảy ra?</strong><p id="graph-explanation">Tại điểm cân bằng, lượng người mua muốn mua bằng lượng người bán muốn bán.</p></div>
+        <a class="button button-primary button-wide" href="student-market-sim.html">Tiếp tục mô phỏng thị trường <span>→</span></a>
+      </aside>
+    </div>
+  </main>
+  <div data-component="footer"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

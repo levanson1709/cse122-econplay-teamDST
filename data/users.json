@@ -1,0 +1,5 @@
+[
+  {"id":1,"name":"Nguyễn Minh Anh","email":"student@econplay.vn","password":"123456","role":"student","status":"active"},
+  {"id":2,"name":"Trần Hoàng Nam","email":"teacher@econplay.vn","password":"123456","role":"teacher","status":"active"},
+  {"id":3,"name":"Lê Thu Hà","email":"admin@econplay.vn","password":"123456","role":"admin","status":"active"}
+]

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khám phá | EconPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="visitor-preview-page" data-page="preview">
+  <div data-component="header"></div>
+  <main>
+    <section class="page-hero compact container">
+      <p class="eyebrow">Trải nghiệm thử</p>
+      <h1>Quan sát <span>cân bằng thị trường</span> thay đổi.</h1>
+      <p>Thử điều chỉnh mức giá và xem lượng cầu, lượng cung phản ứng như thế nào. Đây chỉ là một phần nhỏ trong phòng học tương tác của EconPlay.</p>
+    </section>
+    <section class="section container preview-layout">
+      <div class="preview-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Mô phỏng 01</p>
+            <h2>Cung và cầu</h2>
+          </div>
+          <span class="live-badge"><i></i> Live</span>
+        </div>
+        <div class="preview-chart">
+          <svg viewBox="0 0 620 340" role="img" aria-label="Biểu đồ cung cầu demo">
+            <line x1="58" y1="22" x2="58" y2="292" class="axis" />
+            <line x1="58" y1="292" x2="590" y2="292" class="axis" />
+            <line x1="58" y1="112" x2="590" y2="112" class="gridline" />
+            <line x1="58" y1="202" x2="590" y2="202" class="gridline" />
+            <path id="preview-demand" d="M90 42 C210 85 340 160 560 268" class="demand-line" />
+            <path id="preview-supply" d="M90 270 C215 224 350 126 560 42" class="supply-line" />
+            <line id="preview-guide-x" x1="300" y1="22" x2="300" y2="292" class="guide-line" />
+            <line id="preview-guide-y" x1="58" y1="156" x2="300" y2="156" class="guide-line" />
+            <circle id="preview-point" cx="300" cy="156" r="7" class="equilibrium-point" />
+            <text x="24" y="40" class="axis-label">P</text>
+            <text x="576" y="322" class="axis-label">Q</text>
+            <text x="472" y="65" class="curve-label supply-label">S</text>
+            <text x="472" y="258" class="curve-label demand-label">D</text>
+          </svg>
+        </div>
+        <div class="chart-legend">
+          <span><i class="legend-demand"></i>Đường cầu</span>
+          <span><i class="legend-supply"></i>Đường cung</span>
+          <span><i class="legend-equilibrium"></i>Cân bằng</span>
+        </div>
+      </div>
+      <aside class="control-panel">
+        <p class="eyebrow">Thử thay đổi</p>
+        <h2>Mức giá thị trường</h2>
+        <label for="price-range">Giá hiện tại <strong id="price-value">20</strong></label>
+        <input id="price-range" type="range" min="0" max="40" value="20">
+        <div class="metric-list">
+          <div>
+            <span>Lượng cầu (Qd)</span>
+            <strong id="demand-value">60</strong>
+          </div>
+          <div>
+            <span>Lượng cung (Qs)</span>
+            <strong id="supply-value">60</strong>
+          </div>
+          <div>
+            <span id="balance-label">Trạng thái</span>
+            <strong id="balance-value" class="metric-good">Cân bằng</strong>
+          </div>
+        </div>
+        <p class="control-hint" id="preview-hint">Ở mức giá này, lượng cầu bằng lượng cung.</p>
+        <a class="button button-primary button-wide" href="register.html">Đăng ký để học đầy đủ <span>→</span></a>
+      </aside>
+    </section>
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Bạn sẽ làm được nhiều hơn</p>
+          <h2>Đi xa hơn sau khi đăng ký</h2>
+        </div>
+        <div class="mini-feature-grid">
+          <div>
+            <span>01</span>
+            <h3>Mô phỏng chính sách</h3>
+            <p>Thử thuế, trợ cấp, giá trần và giá sàn.</p>
+          </div>
+          <div>
+            <span>02</span>
+            <h3>Lời giải từng bước</h3>
+            <p>Hiểu vì sao đáp án đúng, không chỉ biết đáp án.</p>
+          </div>
+          <div>
+            <span>03</span>
+            <h3>Theo dõi tiến độ</h3>
+            <p>Biết mình đang ở đâu trên hành trình học.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-component="footer"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

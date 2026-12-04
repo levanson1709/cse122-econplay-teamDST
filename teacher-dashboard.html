@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard giảng viên | EconPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="teacher-dashboard-page" data-page="teacher-dashboard" data-role-only="teacher">
+  <div data-component="header"></div>
+  <main class="container student-workspace">
+    <p class="eyebrow">Không gian giảng viên</p>
+    <h1 class="workspace-title">Quản lý lớp học <span>hiệu quả hơn.</span></h1>
+    <p class="workspace-intro">Theo dõi nội dung, bài tập và kết quả học tập từ cùng một nơi.</p>
+    <section class="result-overview teacher-stats" id="teacher-stats"></section>
+    <section class="workspace-panel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">Hoạt động học tập</p><h2>Tổng quan bài làm</h2></div>
+      <a class="text-link" href="teacher-grading.html">Mở danh sách chấm bài →</a>
+      </div>
+      <p id="teacher-activity" class="workspace-intro"></p>
+    </section>
+    <section class="section-heading teacher-links-heading">
+      <p class="eyebrow">Công cụ giảng viên</p>
+      <h2>Quản lý nội dung khóa học</h2>
+    </section>
+    <div class="teacher-link-grid">
+      <a class="teacher-link-card" href="teacher-concept-manage.html"><span>01</span><h3>Khái niệm</h3><p>Tạo, tìm kiếm và cập nhật nội dung học tập.</p><b>Quản lý →</b></a>
+      <a class="teacher-link-card" href="teacher-sim-build.html"><span>02</span><h3>Mô phỏng</h3><p>Thiết kế kịch bản thị trường cho lớp học.</p><b>Xây dựng →</b></a>
+      <a class="teacher-link-card" href="teacher-exercise-build.html"><span>03</span><h3>Bài tập</h3><p>Tạo câu hỏi, đáp án và hướng dẫn giải.</p><b>Soạn bài →</b></a>
+      <a class="teacher-link-card" href="teacher-grading.html"><span>04</span><h3>Chấm bài</h3><p>Ghi điểm và phản hồi cho bài làm.</p><b>Xem bài làm →</b></a>
+    </div>
+  </main>
+  <div data-component="footer"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

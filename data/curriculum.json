@@ -1,0 +1,26 @@
+[
+  {"courseId":"microeconomics","chapters":[
+    {"number":1,"title":"Kinh tế học và sự lựa chọn","description":"Khan hiếm, chi phí cơ hội và tư duy cận biên."},
+    {"number":2,"title":"Cung, cầu và thị trường","description":"Dùng mô hình cung cầu để giải thích giá cả, lượng giao dịch và phản ứng của thị trường."},
+    {"number":3,"title":"Độ co giãn của cung và cầu","description":"Đo mức phản ứng của lượng mua và lượng bán trước thay đổi giá, thu nhập và yếu tố liên quan."},
+    {"number":4,"title":"Lựa chọn của người tiêu dùng","description":"Ngân sách, sở thích và quyết định tối đa hóa lợi ích."},
+    {"number":5,"title":"Sản xuất và chi phí","description":"Hàm sản xuất, năng suất và các loại chi phí trong ngắn hạn, dài hạn."},
+    {"number":6,"title":"Thị trường cạnh tranh","description":"Quyết định sản lượng, doanh thu và lợi nhuận trong cạnh tranh hoàn hảo."},
+    {"number":7,"title":"Độc quyền và quyền lực thị trường","description":"Định giá, sản lượng và tổn thất phúc lợi dưới độc quyền."},
+    {"number":8,"title":"Cạnh tranh độc quyền và thiểu số","description":"Khác biệt sản phẩm, chiến lược doanh nghiệp và tương tác giữa các đối thủ."},
+    {"number":9,"title":"Thị trường yếu tố sản xuất","description":"Cầu lao động, tiền lương và phân phối thu nhập."},
+    {"number":10,"title":"Ngoại tác, hàng hóa công và chính sách","description":"Thất bại thị trường, công cụ điều tiết và đánh đổi trong chính sách."}
+  ]},
+  {"courseId":"macroeconomics","chapters":[
+    {"number":1,"title":"Đo lường nền kinh tế","description":"GDP, giá trị gia tăng và giới hạn của các chỉ tiêu sản lượng."},
+    {"number":2,"title":"Tăng trưởng và năng suất","description":"Vốn, lao động, công nghệ và các nguồn tăng trưởng dài hạn."},
+    {"number":3,"title":"Thất nghiệp và thị trường lao động","description":"Các dạng thất nghiệp, tỷ lệ tham gia và cách đọc dữ liệu việc làm."},
+    {"number":4,"title":"Mức giá và lạm phát","description":"Chỉ số giá, sức mua và nguyên nhân biến động giá chung."},
+    {"number":5,"title":"Tiết kiệm, đầu tư và hệ thống tài chính","description":"Dòng vốn, lãi suất thực và vai trò trung gian tài chính."},
+    {"number":6,"title":"Tổng cầu và tổng cung","description":"Sản lượng, mức giá và các cú sốc trong mô hình AD–AS."},
+    {"number":7,"title":"Chính sách tài khóa","description":"Thuế, chi tiêu công, ngân sách và tác động ổn định chu kỳ."},
+    {"number":8,"title":"Tiền tệ và ngân hàng trung ương","description":"Cung tiền, lãi suất chính sách và truyền dẫn tiền tệ."},
+    {"number":9,"title":"Kinh tế mở và tỷ giá","description":"Cán cân thương mại, dòng vốn và biến động tỷ giá."},
+    {"number":10,"title":"Chu kỳ kinh tế và phối hợp chính sách","description":"Nhận diện suy thoái, phục hồi và đánh giá phối hợp chính sách."}
+  ]}
+]

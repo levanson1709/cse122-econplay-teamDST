@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xây dựng bài tập | EconPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="teacher-exercise-build-page" data-page="teacher-exercises" data-role-only="teacher">
+  <div data-component="header"></div>
+  <main class="container student-workspace">
+    <a class="text-link" href="teacher-dashboard.html">← Dashboard giảng viên</a>
+    <p class="eyebrow page-eyebrow">Ngân hàng câu hỏi</p>
+    <h1 class="workspace-title">Soạn <span>bài tập</span></h1>
+    <p class="workspace-intro">Tạo câu hỏi, lựa chọn, đáp án và lời giải giúp sinh viên hiểu cách làm.</p>
+    <div class="workspace-grid teacher-manage-grid">
+      <section class="workspace-panel">
+        <p class="eyebrow">Nội dung câu hỏi</p>
+        <form id="exercise-form" class="editor-form">
+          <input type="hidden" name="id">
+          <label for="exercise-question-input">Câu hỏi</label><textarea id="exercise-question-input" name="question" rows="3" required></textarea>
+          <label for="exercise-type">Dạng bài</label><select id="exercise-type" name="type"><option value="multiple-choice">Trắc nghiệm</option><option value="true-false">Đúng / Sai</option><option value="calculation">Tính toán</option><option value="graph">Đọc biểu đồ</option></select>
+          <label for="exercise-topic">Chủ đề</label><select id="exercise-topic" name="topicId" data-topic-select></select>
+          <label for="exercise-options">Các lựa chọn (mỗi lựa chọn một dòng)</label><textarea id="exercise-options" name="optionsText" rows="4" placeholder="Phương án A&#10;Phương án B&#10;Phương án C&#10;Phương án D"></textarea>
+          <label for="exercise-answer">Đáp án đúng</label><input id="exercise-answer" name="correctAnswer" required placeholder="Nhập nội dung đáp án đúng">
+          <label for="exercise-explanation">Lời giải</label><textarea id="exercise-explanation" name="explanation" rows="4" required></textarea>
+          <label for="exercise-difficulty">Độ khó</label><select id="exercise-difficulty" name="difficulty"><option>Cơ bản</option><option>Trung bình</option><option>Nâng cao</option></select>
+          <p class="form-message error" data-form-message role="alert"></p>
+          <div class="form-actions"><button class="button button-primary" id="exercise-submit" type="submit">Lưu bài tập</button><button class="button button-ghost" id="exercise-cancel-edit" type="button" hidden>Hủy chỉnh sửa</button></div>
+        </form>
+      </section>
+      <section class="workspace-panel">
+        <p class="eyebrow">Ngân hàng đề</p><h2>Bài tập đã tạo</h2>
+        <div id="exercise-list" class="builder-list"></div>
+        <p class="empty-state" id="exercise-empty" hidden>Chưa có bài tập nào.</p>
+      </section>
+    </div>
+  </main>
+  <div data-component="footer"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

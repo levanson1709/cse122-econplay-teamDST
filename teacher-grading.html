@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chấm bài | EconPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="teacher-grading-page" data-page="teacher-grading" data-role-only="teacher">
+  <div data-component="header"></div>
+  <main class="container student-workspace">
+    <a class="text-link" href="teacher-dashboard.html">← Dashboard giảng viên</a>
+    <p class="eyebrow page-eyebrow">Đánh giá học tập</p>
+    <h1 class="workspace-title">Chấm và phản hồi <span>bài làm.</span></h1>
+    <p class="workspace-intro">Điểm và nhận xét được lưu trên thiết bị hiện tại. Kết quả bài trắc nghiệm được dùng làm điểm gợi ý ban đầu.</p>
+    <section class="workspace-panel result-history">
+      <div class="panel-heading"><div><p class="eyebrow">Bài nộp</p><h2>Danh sách bài làm</h2></div></div>
+      <div class="table-scroll"><table class="data-table grading-table"><thead><tr><th>Sinh viên</th><th>Bài tập</th><th>Kết quả</th><th>Điểm (0–100)</th><th>Nhận xét</th><th></th></tr></thead><tbody id="grading-table-body"></tbody></table></div>
+      <p class="empty-state" id="grading-empty" hidden>Chưa có bài làm. Kết quả sẽ xuất hiện sau khi sinh viên hoàn thành bài tập.</p>
+    </section>
+  </main>
+  <div data-component="footer"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

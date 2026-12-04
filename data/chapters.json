@@ -1,0 +1,3 @@
+[
+  {"id":"micro-ch02","courseId":"microeconomics","number":2,"title":"Cung, cầu và thị trường","description":"Dùng mô hình cung cầu để giải thích giá cả, lượng giao dịch và phản ứng của thị trường trước các thay đổi.","lessonIds":["micro-2-1","micro-2-2","micro-2-3","micro-2-4"],"prerequisites":"Không bắt buộc; nên biết cách đọc trục tọa độ.","nextChapterId":"micro-ch03"}
+]
