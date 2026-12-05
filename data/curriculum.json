@@ -1,26 +1,132 @@
 [
-  {"courseId":"microeconomics","chapters":[
-    {"number":1,"title":"Kinh tế học và sự lựa chọn","description":"Khan hiếm, chi phí cơ hội và tư duy cận biên."},
-    {"number":2,"title":"Cung, cầu và thị trường","description":"Dùng mô hình cung cầu để giải thích giá cả, lượng giao dịch và phản ứng của thị trường."},
-    {"number":3,"title":"Độ co giãn của cung và cầu","description":"Đo mức phản ứng của lượng mua và lượng bán trước thay đổi giá, thu nhập và yếu tố liên quan."},
-    {"number":4,"title":"Lựa chọn của người tiêu dùng","description":"Ngân sách, sở thích và quyết định tối đa hóa lợi ích."},
-    {"number":5,"title":"Sản xuất và chi phí","description":"Hàm sản xuất, năng suất và các loại chi phí trong ngắn hạn, dài hạn."},
-    {"number":6,"title":"Thị trường cạnh tranh","description":"Quyết định sản lượng, doanh thu và lợi nhuận trong cạnh tranh hoàn hảo."},
-    {"number":7,"title":"Độc quyền và quyền lực thị trường","description":"Định giá, sản lượng và tổn thất phúc lợi dưới độc quyền."},
-    {"number":8,"title":"Cạnh tranh độc quyền và thiểu số","description":"Khác biệt sản phẩm, chiến lược doanh nghiệp và tương tác giữa các đối thủ."},
-    {"number":9,"title":"Thị trường yếu tố sản xuất","description":"Cầu lao động, tiền lương và phân phối thu nhập."},
-    {"number":10,"title":"Ngoại tác, hàng hóa công và chính sách","description":"Thất bại thị trường, công cụ điều tiết và đánh đổi trong chính sách."}
-  ]},
-  {"courseId":"macroeconomics","chapters":[
-    {"number":1,"title":"Đo lường nền kinh tế","description":"GDP, giá trị gia tăng và giới hạn của các chỉ tiêu sản lượng."},
-    {"number":2,"title":"Tăng trưởng và năng suất","description":"Vốn, lao động, công nghệ và các nguồn tăng trưởng dài hạn."},
-    {"number":3,"title":"Thất nghiệp và thị trường lao động","description":"Các dạng thất nghiệp, tỷ lệ tham gia và cách đọc dữ liệu việc làm."},
-    {"number":4,"title":"Mức giá và lạm phát","description":"Chỉ số giá, sức mua và nguyên nhân biến động giá chung."},
-    {"number":5,"title":"Tiết kiệm, đầu tư và hệ thống tài chính","description":"Dòng vốn, lãi suất thực và vai trò trung gian tài chính."},
-    {"number":6,"title":"Tổng cầu và tổng cung","description":"Sản lượng, mức giá và các cú sốc trong mô hình AD–AS."},
-    {"number":7,"title":"Chính sách tài khóa","description":"Thuế, chi tiêu công, ngân sách và tác động ổn định chu kỳ."},
-    {"number":8,"title":"Tiền tệ và ngân hàng trung ương","description":"Cung tiền, lãi suất chính sách và truyền dẫn tiền tệ."},
-    {"number":9,"title":"Kinh tế mở và tỷ giá","description":"Cán cân thương mại, dòng vốn và biến động tỷ giá."},
-    {"number":10,"title":"Chu kỳ kinh tế và phối hợp chính sách","description":"Nhận diện suy thoái, phục hồi và đánh giá phối hợp chính sách."}
-  ]}
+  {
+    "courseId": "microeconomics",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Tổng quan về kinh tế học",
+        "description": "Kinh tế học nghiên cứu lựa chọn trong điều kiện khan hiếm; học cách phân tích chi phí cơ hội, đánh đổi và đường giới hạn khả năng sản xuất.",
+        "id": "micro-ch01"
+      },
+      {
+        "number": 2,
+        "title": "Cung, cầu và thị trường",
+        "description": "Phân biệt cầu với lượng cầu, cung với lượng cung; giải thích dịch chuyển đường và biến động giá qua ví dụ thị trường Việt Nam.",
+        "id": "micro-ch02"
+      },
+      {
+        "number": 3,
+        "title": "Cân bằng thị trường và chính sách giá",
+        "description": "Tính giá và lượng cân bằng, phân tích thiếu hụt, dư thừa, giá trần và giá sàn cùng hệ quả phân phối.",
+        "id": "micro-ch03"
+      },
+      {
+        "number": 4,
+        "title": "Độ co giãn",
+        "description": "Đo phản ứng của lượng cầu và lượng cung trước biến động giá, thu nhập và giá hàng hóa liên quan; liên hệ doanh thu.",
+        "id": "micro-ch04"
+      },
+      {
+        "number": 5,
+        "title": "Lựa chọn của người tiêu dùng",
+        "description": "Dùng sở thích, đường bàng quan và giới hạn ngân sách để giải thích lựa chọn tiêu dùng tối ưu.",
+        "id": "micro-ch05"
+      },
+      {
+        "number": 6,
+        "title": "Sản xuất và chi phí",
+        "description": "Phân tích hàm sản xuất, sản phẩm cận biên, năng suất giảm dần và các loại chi phí trong quyết định doanh nghiệp.",
+        "id": "micro-ch06"
+      },
+      {
+        "number": 7,
+        "title": "Cạnh tranh hoàn hảo",
+        "description": "Xem xét doanh nghiệp chấp nhận giá quyết định sản lượng, lợi nhuận và điều kiện tiếp tục hoặc ngừng sản xuất.",
+        "id": "micro-ch07"
+      },
+      {
+        "number": 8,
+        "title": "Độc quyền và cạnh tranh không hoàn hảo",
+        "description": "So sánh độc quyền, cạnh tranh độc quyền và độc quyền nhóm qua quyền lực thị trường và lựa chọn chiến lược.",
+        "id": "micro-ch08"
+      },
+      {
+        "number": 9,
+        "title": "Ngoại tác và hàng hóa công cộng",
+        "description": "Phân tích chi phí xã hội, lợi ích xã hội, ngoại tác, thuế điều chỉnh, trợ cấp và vấn đề hàng hóa công.",
+        "id": "micro-ch09"
+      },
+      {
+        "number": 10,
+        "title": "Thị trường yếu tố sản xuất và tổng kết",
+        "description": "Giải thích cầu lao động, tiền lương và vận dụng các mô hình vi mô để phân tích tình huống đời sống.",
+        "id": "micro-ch10"
+      }
+    ]
+  },
+  {
+    "courseId": "macroeconomics",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Tổng quan kinh tế vĩ mô",
+        "description": "Giới thiệu mục tiêu ổn định giá, việc làm và tăng trưởng; phân biệt chỉ tiêu tổng thể với quyết định của từng thị trường.",
+        "id": "macro-ch01"
+      },
+      {
+        "number": 2,
+        "title": "Tổng sản phẩm quốc nội",
+        "description": "Tìm hiểu GDP, giá trị gia tăng, các phương pháp đo lường và cách phân biệt GDP danh nghĩa với GDP thực tế.",
+        "id": "macro-ch02"
+      },
+      {
+        "number": 3,
+        "title": "Lạm phát",
+        "description": "Đo mức giá bằng CPI, tính lạm phát và phân tích nguyên nhân, tác động đến sức mua của hộ gia đình.",
+        "id": "macro-ch03"
+      },
+      {
+        "number": 4,
+        "title": "Thất nghiệp",
+        "description": "Phân loại thất nghiệp, xác định lực lượng lao động và tính tỷ lệ thất nghiệp; đánh giá nguyên nhân và hệ quả.",
+        "id": "macro-ch04"
+      },
+      {
+        "number": 5,
+        "title": "Tổng cầu và tổng cung",
+        "description": "Dùng mô hình AD–AS để giải thích sản lượng, mức giá chung và phản ứng trước các cú sốc kinh tế.",
+        "id": "macro-ch05"
+      },
+      {
+        "number": 6,
+        "title": "Chính sách tài khóa",
+        "description": "Phân tích thuế, chi tiêu chính phủ, chính sách mở rộng hoặc thắt chặt, thâm hụt và nợ công.",
+        "id": "macro-ch06"
+      },
+      {
+        "number": 7,
+        "title": "Tiền tệ và ngân hàng",
+        "description": "Tìm hiểu chức năng của tiền, ngân hàng thương mại, dự trữ và quá trình tạo tiền trong hệ thống ngân hàng.",
+        "id": "macro-ch07"
+      },
+      {
+        "number": 8,
+        "title": "Chính sách tiền tệ",
+        "description": "Phân tích ngân hàng trung ương, công cụ chính sách và các kênh truyền dẫn đến lãi suất, sản lượng và giá cả.",
+        "id": "macro-ch08"
+      },
+      {
+        "number": 9,
+        "title": "Tăng trưởng kinh tế",
+        "description": "Giải thích tăng trưởng dài hạn qua vốn, lao động, năng suất, công nghệ và chất lượng thể chế.",
+        "id": "macro-ch09"
+      },
+      {
+        "number": 10,
+        "title": "Kinh tế mở",
+        "description": "Phân tích xuất nhập khẩu, cán cân thương mại, tỷ giá hối đoái và sự liên kết với nền kinh tế trong nước.",
+        "id": "macro-ch10"
+      }
+    ]
+  }
 ]

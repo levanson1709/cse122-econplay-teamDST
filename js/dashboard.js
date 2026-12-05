@@ -1,9 +1,12 @@
 import { getData, normalizeText } from './storage.js';
+import { getCurrentUser } from './auth.js';
 
 export function setupStudentDashboard() {
   const stats = document.querySelector('#student-stats');
   if (!stats) return;
-  const user = JSON.parse(localStorage.getItem('econplay_currentUser') || 'null');
+  const user = getCurrentUser();
+  const greeting = document.querySelector('#student-display-name');
+  if (greeting && user?.name) greeting.textContent = `${normalizeText(user.name)}.`;
   const records = getData('submissions', []).filter(item => item.userId === user?.id);
   const topics = getData('topics', []);
   const average = records.length ? Math.round(records.reduce((sum, item) => sum + (item.grade ?? item.accuracy), 0) / records.length) : 0;

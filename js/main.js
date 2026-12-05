@@ -1,5 +1,5 @@
 import { seedUsers, getCurrentUser, login, registerUser, dashboardForRole, logout } from './auth.js';
-import { setupGraph } from './graph.js';
+import { calculateEquilibrium, setupGraph } from './graph.js';
 import { setupSimulation } from './simulation.js';
 import { setupExercise, renderResults } from './exercise.js';
 import { normalizeText } from './storage.js';
@@ -7,6 +7,7 @@ import { setupTeacher } from './teacher.js';
 import { setupAdmin } from './admin.js';
 import { setupStudentDashboard } from './dashboard.js';
 import { setupLearning } from './learning.js';
+import { accountMenuMarkup, setupAccountMenu, setupProfilePage } from './profile.js';
 
 seedUsers();
 
@@ -16,11 +17,12 @@ function renderHeader() {
   const target = document.querySelector('[data-component="header"]');
   if (!target) return;
   const user = getCurrentUser();
-  const learningLinks = user?.role === 'student' ? `<a href="student-dashboard.html">Tổng quan</a><a href="student-courses.html">Giáo trình</a><a href="student-graph.html">Biểu đồ</a><a href="student-market-sim.html">Mô phỏng</a><a href="student-exercise.html">Bài tập</a><a href="student-result.html">Kết quả</a>` : '';
+  const learningLinks = user?.role === 'student' ? `<a href="student-courses.html">Giáo trình</a><a href="student-graph.html">Biểu đồ</a><a href="student-market-sim.html">Mô phỏng</a><a href="student-exercise.html">Bài tập</a><a href="student-result.html">Kết quả</a>` : '';
   const teacherLinks = user?.role === 'teacher' ? '<a href="teacher-concept-manage.html">Khái niệm</a><a href="teacher-sim-build.html">Mô phỏng</a><a href="teacher-exercise-build.html">Bài tập</a><a href="teacher-grading.html">Chấm bài</a>' : '';
   const adminLinks = user?.role === 'admin' ? '<a href="admin-user-management.html">Người dùng</a><a href="admin-config.html">Cấu hình</a>' : '';
   const guestLinks = user ? '' : `<a class="${page === 'home' ? 'active' : ''}" href="index.html">Trang chủ</a><a class="${page === 'about' ? 'active' : ''}" href="about.html">Giới thiệu</a><a class="${page === 'preview' ? 'active' : ''}" href="visitor-preview.html">Khám phá</a>`;
-  target.innerHTML = normalizeText(`<header class="site-header"><div class="container header-inner"><a class="brand" href="${user ? dashboardForRole(user.role) : 'index.html'}"><span class="brand-mark">E</span><span>Econ<span>Play</span></span></a><nav class="main-nav" aria-label="Điều hướng chính">${guestLinks}${learningLinks}${teacherLinks}${adminLinks}</nav><div class="header-actions">${user ? `<a class="text-button" href="${dashboardForRole(user.role)}">Dashboard</a><button class="button button-primary" id="logout-button" type="button">Đăng xuất</button>` : '<a class="text-button" href="login.html">Đăng nhập</a><a class="button button-primary" href="register.html">Đăng ký <span>→</span></a>'}</div><button class="mobile-menu" id="mobile-menu" type="button" aria-label="Mở menu">☰</button></div></header>`);
+  target.innerHTML = normalizeText(`<header class="site-header"><div class="container header-inner"><a class="brand" href="${user ? dashboardForRole(user.role) : 'index.html'}"><span class="brand-mark">E</span><span>Econ<span>Play</span></span></a><nav class="main-nav" aria-label="Điều hướng chính">${guestLinks}${learningLinks}${teacherLinks}${adminLinks}</nav><div class="header-actions">${user ? `<a class="text-button dashboard-link" href="${dashboardForRole(user.role)}">Dashboard</a>${accountMenuMarkup(user)}` : '<a class="text-button" href="login.html">Đăng nhập</a><a class="button button-primary" href="register.html">Đăng ký <span>→</span></a>'}</div><button class="mobile-menu" id="mobile-menu" type="button" aria-label="Mở menu">☰</button></div></header>`);
+  setupAccountMenu();
   document.querySelector('#logout-button')?.addEventListener('click', logout);
   document.querySelector('#mobile-menu')?.addEventListener('click', () => { document.querySelector('.main-nav').classList.toggle('open'); document.querySelector('.header-actions').classList.toggle('open'); });
 }
@@ -38,6 +40,11 @@ function protectStudentPage() {
   const user = getCurrentUser();
   if (!user) { window.location.href = 'login.html'; return; }
   if (user.role !== 'student' && user.role !== 'admin') window.location.href = dashboardForRole(user.role);
+}
+
+function protectAuthenticatedPage() {
+  if (!document.body.dataset.authRequired) return;
+  if (!getCurrentUser()) window.location.replace('login.html');
 }
 
 function renderFooter() {
@@ -62,24 +69,72 @@ function normalizeStaticText() {
 
 function setupLogin() {
   const form = document.querySelector('#login-form'); if (!form) return;
-  form.addEventListener('submit', event => { event.preventDefault(); clearErrors(form); const email = form.email.value.trim(); const password = form.password.value; let valid = true; if (!email) { showError(form, 'email', 'Vui lòng nhập email.'); valid = false; } else if (!/^\S+@\S+\.\S+$/.test(email)) { showError(form, 'email', 'Email chưa đúng định dạng.'); valid = false; } if (!password) { showError(form, 'password', 'Vui lòng nhập mật khẩu.'); valid = false; } if (!valid) return; const user = login(email, password); const message = document.querySelector('#login-message'); if (!user) { message.textContent = 'Email hoặc mật khẩu chưa chính xác.'; message.className = 'form-message error'; return; } message.textContent = 'Đăng nhập thành công. Đang chuyển hướng…'; message.className = 'form-message success'; window.setTimeout(() => { window.location.href = dashboardForRole(user.role); }, 350); });
+  form.addEventListener('submit', event => { event.preventDefault(); clearErrors(form); const email = form.email.value.trim(); const password = form.password.value; let valid = true; if (!email) { showError(form, 'email', 'Vui lòng nhập email.'); valid = false; } else if (!/^\S+@\S+\.\S+$/.test(email)) { showError(form, 'email', 'Email chưa đúng định dạng.'); valid = false; } if (!password) { showError(form, 'password', 'Vui lòng nhập mật khẩu.'); valid = false; } if (!valid) return; const user = login(email, password); const message = document.querySelector('#login-message'); if (user?.pendingApproval) { message.textContent = 'Yêu cầu giảng viên đang chờ Quản trị viên phê duyệt.'; message.className = 'form-message error'; return; } if (!user) { message.textContent = 'Email hoặc mật khẩu chưa chính xác, hoặc tài khoản đang bị khóa.'; message.className = 'form-message error'; return; } message.textContent = 'Đăng nhập thành công. Đang chuyển hướng…'; message.className = 'form-message success'; window.setTimeout(() => { window.location.href = dashboardForRole(user.role); }, 350); });
 }
 
 function setupRegister() {
   const form = document.querySelector('#register-form'); if (!form) return;
-  form.addEventListener('submit', event => { event.preventDefault(); clearErrors(form); const name = form.name.value.trim(); const email = form.email.value.trim(); const password = form.password.value; const confirmPassword = form.confirmPassword.value; let valid = true; if (name.length < 2) { showError(form, 'name', 'Vui lòng nhập họ tên.'); valid = false; } if (!/^\S+@\S+\.\S+$/.test(email)) { showError(form, 'email', 'Email chưa đúng định dạng.'); valid = false; } if (password.length < 6) { showError(form, 'password', 'Mật khẩu cần ít nhất 6 ký tự.'); valid = false; } if (password !== confirmPassword) { showError(form, 'confirmPassword', 'Mật khẩu xác nhận chưa khớp.'); valid = false; } if (!valid) return; const result = registerUser({ name, email, password }); const message = document.querySelector('#register-message'); if (result.error) { message.textContent = result.error; message.className = 'form-message error'; return; } message.textContent = 'Tạo tài khoản thành công. Đang chuyển đến đăng nhập…'; message.className = 'form-message success'; window.setTimeout(() => { window.location.href = 'login.html'; }, 600); });
+  form.addEventListener('submit', event => { event.preventDefault(); clearErrors(form); const name = form.name.value.trim(); const email = form.email.value.trim(); const password = form.password.value; const confirmPassword = form.confirmPassword.value; const role = form.elements.role.value; let valid = true; if (name.length < 2) { showError(form, 'name', 'Vui lòng nhập họ tên.'); valid = false; } if (!/^\S+@\S+\.\S+$/.test(email)) { showError(form, 'email', 'Email chưa đúng định dạng.'); valid = false; } if (password.length < 6) { showError(form, 'password', 'Mật khẩu cần ít nhất 6 ký tự.'); valid = false; } if (password !== confirmPassword) { showError(form, 'confirmPassword', 'Mật khẩu xác nhận chưa khớp.'); valid = false; } if (!['student','teacher'].includes(role)) { document.querySelector('#role-error').textContent = 'Chọn Sinh viên hoặc Giảng viên.'; valid = false; } if (!valid) return; const result = registerUser({ name, email, password, role }); const message = document.querySelector('#register-message'); if (result.error) { message.textContent = result.error; message.className = 'form-message error'; return; } if (result.pendingApproval) { message.textContent = 'Đã gửi yêu cầu Giảng viên. Bạn có thể đăng nhập sau khi Quản trị viên phê duyệt.'; message.className = 'form-message success'; form.reset(); document.querySelector('[data-role-card="student"]').click(); return; } message.textContent = 'Tạo tài khoản Sinh viên thành công. Đang chuyển đến đăng nhập…'; message.className = 'form-message success'; window.setTimeout(() => { window.location.href = 'login.html'; }, 600); });
+}
+
+function setupRoleCards() {
+  const cards = document.querySelectorAll('[data-role-card]');
+  if (!cards.length) return;
+  const input = document.querySelector('#account-role');
+  cards.forEach(card => card.addEventListener('click', () => {
+    input.value = card.dataset.roleCard;
+    cards.forEach(item => { const selected = item === card; item.classList.toggle('selected', selected); item.setAttribute('aria-pressed', String(selected)); });
+    const note = document.querySelector('#role-selection-note');
+    if (note) note.textContent = input.value === 'teacher' ? 'Yêu cầu giảng viên sẽ được gửi chờ Quản trị viên phê duyệt.' : 'Tài khoản Sinh viên được tạo ngay sau khi đăng ký.';
+    const error = document.querySelector('#role-error'); if (error) error.textContent = '';
+  }));
+  cards[0].click();
 }
 
 function setupPreview() {
   const range = document.querySelector('#price-range'); if (!range) return;
   const demand = document.querySelector('#demand-value'); const supply = document.querySelector('#supply-value'); const price = document.querySelector('#price-value'); const status = document.querySelector('#balance-value'); const hint = document.querySelector('#preview-hint');
-  range.addEventListener('input', () => { const currentPrice = Number(range.value); const quantityDemanded = 100 - 2 * currentPrice; const quantitySupplied = 20 + 2 * currentPrice; price.textContent = currentPrice; demand.textContent = quantityDemanded; supply.textContent = quantitySupplied; if (quantityDemanded > quantitySupplied) { status.textContent = 'Thiếu hụt'; status.className = 'metric-alert'; hint.textContent = 'Lượng cầu cao hơn lượng cung — thị trường đang thiếu hàng.'; } else if (quantitySupplied > quantityDemanded) { status.textContent = 'Dư thừa'; status.className = 'metric-alert'; hint.textContent = 'Lượng cung cao hơn lượng cầu — thị trường đang dư hàng.'; } else { status.textContent = 'Cân bằng'; status.className = 'metric-good'; hint.textContent = 'Ở mức giá này, lượng cầu bằng lượng cung.'; } });
+  const equilibrium = calculateEquilibrium({ a: 100, b: 2, c: 20, d: 2 });
+  if (equilibrium.error) { hint.textContent = equilibrium.error; return; }
+  const graph = { left: 58, right: 590, top: 22, bottom: 292, maxQ: 100, maxP: 40 };
+  const x = quantity => graph.left + quantity / graph.maxQ * (graph.right - graph.left);
+  const y = currentPrice => graph.bottom - currentPrice / graph.maxP * (graph.bottom - graph.top);
+  const update = () => {
+    const currentPrice = Number(range.value);
+    const quantityDemanded = Math.max(0, 100 - 2 * currentPrice);
+    const quantitySupplied = Math.max(0, 20 + 2 * currentPrice);
+    const demandX = x(quantityDemanded); const supplyX = x(quantitySupplied); const priceY = y(currentPrice);
+    price.textContent = String(currentPrice); demand.textContent = String(quantityDemanded); supply.textContent = String(quantitySupplied);
+    const priceLine = document.querySelector('#preview-guide-y');
+    priceLine.setAttribute('y1', priceY); priceLine.setAttribute('y2', priceY);
+    document.querySelector('#preview-guide-x').setAttribute('x1', x(equilibrium.quantity));
+    document.querySelector('#preview-guide-x').setAttribute('x2', x(equilibrium.quantity));
+    document.querySelector('#preview-point').setAttribute('cx', x(equilibrium.quantity));
+    document.querySelector('#preview-point').setAttribute('cy', y(equilibrium.price));
+    const demandPoint = document.querySelector('#preview-demand-point');
+    demandPoint.setAttribute('cx', demandX); demandPoint.setAttribute('cy', priceY);
+    const supplyPoint = document.querySelector('#preview-supply-point');
+    supplyPoint.setAttribute('cx', supplyX); supplyPoint.setAttribute('cy', priceY);
+    const gap = document.querySelector('#preview-market-gap');
+    gap.setAttribute('x1', demandX); gap.setAttribute('x2', supplyX); gap.setAttribute('y1', priceY); gap.setAttribute('y2', priceY);
+    document.querySelector('#preview-equilibrium-price').textContent = equilibrium.price.toFixed(1);
+    document.querySelector('#preview-equilibrium-quantity').textContent = equilibrium.quantity.toFixed(1);
+    if (quantityDemanded > quantitySupplied) { status.textContent = 'Thiếu hụt'; status.className = 'metric-alert'; hint.textContent = `Ở giá ${currentPrice}, lượng cầu vượt lượng cung ${quantityDemanded - quantitySupplied} đơn vị.`; }
+    else if (quantitySupplied > quantityDemanded) { status.textContent = 'Dư thừa'; status.className = 'metric-alert'; hint.textContent = `Ở giá ${currentPrice}, lượng cung vượt lượng cầu ${quantitySupplied - quantityDemanded} đơn vị.`; }
+    else { status.textContent = 'Cân bằng'; status.className = 'metric-good'; hint.textContent = 'Ở mức giá này, lượng cầu bằng lượng cung.'; }
+  };
+  range.addEventListener('input', update);
+  document.querySelector('#preview-reset')?.addEventListener('click', () => { range.value = '20'; update(); });
+  update();
 }
 
 protectStudentPage();
 protectRolePage();
+protectAuthenticatedPage();
 renderHeader(); renderFooter(); setupLogin(); setupRegister(); setupPreview();
+document.addEventListener('econplay:user-updated', renderHeader);
 normalizeStaticText();
+setupRoleCards(); setupProfilePage();
 setupGraph();
 setupSimulation();
 setupExercise();
