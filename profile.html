@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ cá nhân | EconPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="profile-page" data-page="profile" data-auth-required="true">
+  <div data-component="header"></div>
+  <main class="container profile-workspace" id="edit-profile">
+    <p class="eyebrow">Tài khoản của bạn</p>
+    <h1 class="workspace-title">Hồ sơ <span>cá nhân</span></h1>
+    <p class="workspace-intro">Cập nhật thông tin liên hệ và ảnh đại diện. Vai trò tài khoản do hệ thống quản lý.</p>
+    <section class="workspace-panel profile-panel">
+      <div class="profile-avatar-column">
+        <div class="profile-avatar-preview" id="profile-avatar-preview" aria-live="polite"></div>
+        <label class="button button-ghost" for="profile-avatar-file">Chọn ảnh</label>
+        <small>PNG, JPEG, WebP hoặc GIF · tối đa 1 MB</small>
+      </div>
+      <form id="profile-form" novalidate>
+        <input type="file" id="profile-avatar-file" name="avatarFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        <div class="form-field"><label for="profile-name">Họ và tên</label><input id="profile-name" name="name" type="text" autocomplete="name" required><small class="field-error"></small></div>
+        <div class="form-field"><label for="profile-email">Email</label><input id="profile-email" name="email" type="email" autocomplete="email" required><small class="field-error"></small></div>
+        <div class="form-field"><label for="profile-phone">Số điện thoại <span>(không bắt buộc)</span></label><input id="profile-phone" name="phone" type="tel" autocomplete="tel"><small class="field-error"></small></div>
+        <div class="form-field"><label for="profile-role">Vai trò tài khoản</label><input id="profile-role" name="role" type="text" readonly aria-describedby="profile-role-note"><small id="profile-role-note">Không thể tự thay đổi vai trò từ hồ sơ.</small></div>
+        <p id="profile-feedback" class="form-message" aria-live="polite"></p>
+        <div class="profile-actions"><button class="button button-primary" type="submit">Lưu thay đổi</button><button class="button button-ghost" id="profile-cancel" type="button">Hủy</button></div>
+      </form>
+    </section>
+    <p class="profile-storage-note">EconPlay hiện đang lưu hồ sơ trong trình duyệt này. Bản demo chưa đồng bộ dữ liệu giữa thiết bị.</p>
+  </main>
+  <div data-component="footer"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

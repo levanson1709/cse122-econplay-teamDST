@@ -20,6 +20,17 @@
         <p>Học chủ động hơn, từng khái niệm một.</p>
       </div>
       <form id="register-form" novalidate>
+        <fieldset class="role-choice">
+          <legend>Bạn muốn tham gia với vai trò nào?</legend>
+          <input id="account-role" name="role" type="hidden" value="student">
+          <div class="role-card-grid">
+            <button class="role-card selected" type="button" data-role-card="student" aria-pressed="true"><span class="role-card-icon" aria-hidden="true">▤</span><strong>Sinh viên</strong><span>Học theo giáo trình, thực hành mô phỏng và theo dõi tiến độ.</span></button>
+            <button class="role-card" type="button" data-role-card="teacher" aria-pressed="false"><span class="role-card-icon" aria-hidden="true">✎</span><strong>Giảng viên</strong><span>Tạo học liệu và hỗ trợ lớp học sau khi Quản trị viên phê duyệt.</span></button>
+          </div>
+          <small id="role-selection-note" class="role-selection-note" aria-live="polite"></small>
+          <small id="role-error" class="field-error"></small>
+        </fieldset>
+        <p class="account-demo-note">Bản demo lưu tài khoản trong trình duyệt này. Luồng phê duyệt chưa thay thế xác thực và phân quyền phía máy chủ.</p>
         <div class="form-field">
           <label for="name">Họ và tên</label>
           <input id="name" name="name" type="text" placeholder="Nguyễn Văn A" autocomplete="name" required>

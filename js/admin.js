@@ -18,6 +18,7 @@ function renderAdminDashboard() {
     ['Tổng người dùng', users.length],
     ['Sinh viên', users.filter(user => user.role === 'student').length],
     ['Giảng viên', users.filter(user => user.role === 'teacher').length],
+    ['Giảng viên chờ duyệt', users.filter(user => user.role === 'teacher' && user.status === 'pending').length],
     ['Bài tập', exercises.length],
     ['Khái niệm', concepts.length],
     ['Mô phỏng', simulations.length]
@@ -43,8 +44,8 @@ function renderUsers() {
     <td><input class="admin-user-edit" data-field="name" data-id="${user.id}" value="${escapeHtml(user.name)}" aria-label="Họ tên"></td>
     <td>${escapeHtml(user.email)}</td>
     <td><select class="admin-role-edit" data-id="${user.id}" aria-label="Vai trò">${Object.entries(ROLE_LABELS).map(([key, label]) => `<option value="${key}" ${user.role === key ? 'selected' : ''}>${label}</option>`).join('')}</select></td>
-    <td><span class="status-pill ${user.status === 'inactive' ? 'status-inactive' : ''}">${user.status === 'inactive' ? 'Tạm khóa' : 'Hoạt động'}</span></td>
-    <td><button class="table-action" data-save-user="${user.id}">Lưu</button><button class="table-action" data-toggle-user="${user.id}">${user.status === 'inactive' ? 'Kích hoạt' : 'Tạm khóa'}</button><button class="table-action danger" data-delete-user="${user.id}">Xóa</button></td>
+    <td><span class="status-pill ${user.status === 'inactive' ? 'status-inactive' : user.status === 'pending' ? 'status-pending' : ''}">${user.status === 'pending' ? 'Chờ duyệt' : user.status === 'inactive' ? 'Tạm khóa' : 'Hoạt động'}</span></td>
+    <td>${user.role === 'teacher' && user.status === 'pending' ? `<button class="table-action" data-approve-user="${user.id}">Phê duyệt</button>` : ''}<button class="table-action" data-save-user="${user.id}">Lưu</button>${user.status !== 'pending' ? `<button class="table-action" data-toggle-user="${user.id}">${user.status === 'inactive' ? 'Kích hoạt' : 'Tạm khóa'}</button>` : ''}<button class="table-action danger" data-delete-user="${user.id}">Xóa</button></td>
   </tr>`).join('');
   document.querySelector('#user-empty').hidden = visibleUsers.length > 0;
 }
@@ -59,10 +60,18 @@ function setupUserManagement() {
     const saveId = Number(event.target.dataset.saveUser);
     const toggleId = Number(event.target.dataset.toggleUser);
     const deleteId = Number(event.target.dataset.deleteUser);
-    const id = saveId || toggleId || deleteId;
+    const approveId = Number(event.target.dataset.approveUser);
+    const id = saveId || toggleId || deleteId || approveId;
     if (!id) return;
     const user = getData('users', []).find(item => item.id === id);
     if (!user) return;
+    if (approveId) {
+      if (user.role !== 'teacher' || user.status !== 'pending') { document.querySelector('#user-feedback').textContent = 'Yêu cầu này không còn ở trạng thái chờ duyệt.'; return; }
+      updateRecord('users', { ...user, status: 'active', approvedAt: new Date().toISOString() });
+      document.querySelector('#user-feedback').textContent = `Đã phê duyệt tài khoản giảng viên ${user.email}.`;
+      renderUsers(); renderAdminDashboard();
+      return;
+    }
     if (deleteId) {
       if (user.role === 'admin') { document.querySelector('#user-feedback').textContent = 'Không thể xóa tài khoản quản trị.'; return; }
       if (window.confirm(`Xóa tài khoản ${user.email}?`)) {

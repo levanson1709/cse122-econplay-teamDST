@@ -21,6 +21,8 @@
   .admin-user-management-page .admin-toolbar input { grid-column: 1 / -1; }
   .student-lesson-page .lesson-shell { grid-template-columns:210px minmax(0,1fr); }
   .student-lesson-page .lesson-toc { display:none; }
+  .home-page .hero-photo-card { right: 5px; bottom: -34px; width: 145px; }
+  .student-dashboard-page .student-photo-banner,.teacher-dashboard-page .teacher-photo-banner { min-height: 205px; }
 }
 
 @media (max-width: 600px) {
@@ -71,4 +73,13 @@
   .student-lesson-page .lesson-shell { display:block; padding:20px 16px 55px; }
   .student-lesson-page .lesson-sidebar { position:static; max-height:none; margin-bottom:22px; }
   .student-lesson-page .lesson-navigation { flex-direction:column; }
+  .register-page .role-card-grid { grid-template-columns:1fr; }
+  .register-page .role-card { min-height:0; }
+  .profile-page .profile-panel { grid-template-columns:1fr; gap:22px; }
+  .profile-page .profile-avatar-column { justify-items:start; text-align:left; }
+  .about-page .about-image-band,.visitor-preview-page .market-image-band { grid-template-columns:1fr; }
+  .about-page .about-image-band img,.visitor-preview-page .market-image-band img { height:225px; }
+  .visitor-preview-page .market-image-band>div { order:2; }
+  .visitor-preview-page .market-image-band img { order:1; }
+  .home-page .hero-photo-card img { height:82px; }
 }

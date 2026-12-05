@@ -16,21 +16,24 @@ export function getCurrentUser() {
 
 export function login(email, password) {
   const normalizedEmail = email.normalize('NFC');
-  const user = getData('users', DEMO_USERS).find(item => item.email.toLowerCase() === normalizedEmail.toLowerCase() && item.password === password && item.status !== 'inactive');
+  const candidate = getData('users', DEMO_USERS).find(item => item.email.toLowerCase() === normalizedEmail.toLowerCase() && item.password === password);
+  if (candidate?.role === 'teacher' && candidate.status === 'pending') return { pendingApproval: true };
+  const user = candidate?.status === 'active' ? candidate : null;
   if (!user) return null;
-  const sessionUser = { id: user.id, name: user.name, email: user.email, role: user.role };
+  const sessionUser = { id: user.id, name: user.name, email: user.email, role: user.role, avatar: user.avatar || '' };
   localStorage.setItem('econplay_currentUser', JSON.stringify(normalizeData(sessionUser)));
   return sessionUser;
 }
 
-export function registerUser({ name, email, password }) {
+export function registerUser({ name, email, password, role = 'student' }) {
   name = name.normalize('NFC');
   email = email.normalize('NFC');
+  if (!['student', 'teacher'].includes(role)) return { error: 'Vai trò đăng ký không hợp lệ.' };
   const users = getData('users', DEMO_USERS);
   if (users.some(user => user.email.toLowerCase() === email.toLowerCase())) return { error: 'Email này đã được đăng ký.' };
-  const user = { id: Math.max(0, ...users.map(item => item.id)) + 1, name, email, password, role: 'student', status: 'active' };
+  const user = { id: Math.max(0, ...users.map(item => item.id)) + 1, name, email, password, role, status: role === 'teacher' ? 'pending' : 'active', avatar: '', phone: '' };
   saveData('users', [...users, user]);
-  return { user };
+  return { user, pendingApproval: role === 'teacher' };
 }
 
 export function dashboardForRole(role) {

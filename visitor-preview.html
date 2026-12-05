@@ -30,11 +30,14 @@
             <line x1="58" y1="292" x2="590" y2="292" class="axis" />
             <line x1="58" y1="112" x2="590" y2="112" class="gridline" />
             <line x1="58" y1="202" x2="590" y2="202" class="gridline" />
-            <path id="preview-demand" d="M90 42 C210 85 340 160 560 268" class="demand-line" />
-            <path id="preview-supply" d="M90 270 C215 224 350 126 560 42" class="supply-line" />
-            <line id="preview-guide-x" x1="300" y1="22" x2="300" y2="292" class="guide-line" />
-            <line id="preview-guide-y" x1="58" y1="156" x2="300" y2="156" class="guide-line" />
-            <circle id="preview-point" cx="300" cy="156" r="7" class="equilibrium-point" />
+            <path id="preview-demand" d="M164 22L590 292" class="demand-line" />
+            <path id="preview-supply" d="M164 292L590 22" class="supply-line" />
+            <line id="preview-guide-x" x1="377" y1="22" x2="377" y2="292" class="guide-line" />
+            <line id="preview-guide-y" x1="58" y1="157" x2="590" y2="157" class="guide-line" />
+            <line id="preview-market-gap" x1="377" y1="157" x2="377" y2="157" class="market-gap-line" />
+            <circle id="preview-demand-point" cx="377" cy="157" r="6" class="demand-point" />
+            <circle id="preview-supply-point" cx="377" cy="157" r="6" class="supply-point" />
+            <circle id="preview-point" cx="377" cy="157" r="7" class="equilibrium-point" />
             <text x="24" y="40" class="axis-label">P</text>
             <text x="576" y="322" class="axis-label">Q</text>
             <text x="472" y="65" class="curve-label supply-label">S</text>
@@ -45,6 +48,9 @@
           <span><i class="legend-demand"></i>Đường cầu</span>
           <span><i class="legend-supply"></i>Đường cung</span>
           <span><i class="legend-equilibrium"></i>Cân bằng</span>
+          <span><i class="legend-price"></i>Giá đang xét</span>
+          <span><i class="legend-demand-point"></i>Qd tại giá này</span>
+          <span><i class="legend-supply-point"></i>Qs tại giá này</span>
         </div>
       </div>
       <aside class="control-panel">
@@ -52,7 +58,7 @@
         <h2>Mức giá thị trường</h2>
         <label for="price-range">Giá hiện tại <strong id="price-value">20</strong></label>
         <input id="price-range" type="range" min="0" max="40" value="20">
-        <div class="metric-list">
+        <div class="metric-list" aria-live="polite">
           <div>
             <span>Lượng cầu (Qd)</span>
             <strong id="demand-value">60</strong>
@@ -61,14 +67,22 @@
             <span>Lượng cung (Qs)</span>
             <strong id="supply-value">60</strong>
           </div>
+          <div><span>Giá cân bằng (Pe)</span><strong id="preview-equilibrium-price">20</strong></div>
+          <div><span>Sản lượng cân bằng (Qe)</span><strong id="preview-equilibrium-quantity">60</strong></div>
           <div>
             <span id="balance-label">Trạng thái</span>
             <strong id="balance-value" class="metric-good">Cân bằng</strong>
           </div>
         </div>
         <p class="control-hint" id="preview-hint">Ở mức giá này, lượng cầu bằng lượng cung.</p>
+        <button class="button button-ghost button-wide" id="preview-reset" type="button">Đặt lại mô phỏng</button>
+        <small class="simulation-assumption">Mô hình minh họa: Qd = 100 − 2P, Qs = 20 + 2P. Các hệ số giữ nguyên khi thay đổi giá.</small>
         <a class="button button-primary button-wide" href="register.html">Đăng ký để học đầy đủ <span>→</span></a>
       </aside>
+    </section>
+    <section class="section container market-image-band">
+      <div><p class="eyebrow">Thương mại và chuỗi cung ứng</p><h2>Giá cả kết nối người sản xuất, người mua và các thị trường.</h2><p>Mô hình trên là một điểm khởi đầu để quan sát phản ứng của thị trường; thực tế còn chịu tác động của chi phí, thời tiết và kỳ vọng.</p></div>
+      <img src="https://images.unsplash.com/photo-1770710195407-b31627609c0b?auto=format&fit=crop&w=1000&q=78" alt="Cảng container và hoạt động vận chuyển hàng hóa quốc tế" width="1000" height="700" loading="lazy">
     </section>
     <section class="section section-soft">
       <div class="container">
