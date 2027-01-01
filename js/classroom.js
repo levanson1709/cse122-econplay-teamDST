@@ -1,5 +1,6 @@
 import { getCurrentUser } from './auth.js';
 import { exerciseFromRecord } from './exercise.js';
+import { getAvailableRecords } from './api.js';
 import { createId, getData, normalizeText, saveData } from './storage.js';
 
 const escape = value => normalizeText(String(value ?? '')).replace(/[&<>"']/g, char => ({
@@ -13,11 +14,11 @@ function teacherClassroom(user) {
   const feedback = document.querySelector('#class-feedback');
   const students = getData('users').filter(item => item.role === 'student' && item.status === 'active');
   const owned = () => getData('classes').filter(item => item.teacherId === user.id);
-  const questions = () => getData('exercises').map(record => ({
-    id: record.id, title: record.title || record.question, question: exerciseFromRecord(record)
+  const questions = () => getAvailableRecords('exercises').map(record => ({
+    id: String(record.id), title: record.title || record.question, question: exerciseFromRecord(record)
   })).filter(item => item.question).map(item => ({
     ...item,
-    question: { ...item.question, topic: getData('topics').find(topic => topic.id === item.question.topicId)?.title || 'Chưa phân loại' }
+    question: { ...item.question, topic: getData('topics').find(topic => String(topic.id) === String(item.question.topicId))?.title || 'Chưa phân loại' }
   }));
   document.querySelector('#class-students').innerHTML = students.length
     ? students.map(student => `<label><input type="checkbox" name="students" value="${student.id}"> ${escape(student.name)}</label>`).join('')
@@ -52,8 +53,8 @@ function teacherClassroom(user) {
     event.preventDefault();
     const classId = Number(assign.elements.classId.value);
     const title = normalizeText(assign.elements.title.value.trim());
-    const ids = [...assign.querySelectorAll('[name="questions"]:checked')].map(input => Number(input.value));
-    const selected = questions().filter(item => ids.includes(item.id)).map(item => item.question);
+    const ids = [...assign.querySelectorAll('[name="questions"]:checked')].map(input => String(input.value));
+    const selected = questions().filter(item => ids.includes(String(item.id))).map(item => item.question);
     if (!owned().some(item => item.id === classId) || !title || !selected.length) {
       feedback.textContent = 'Chọn lớp, nhập tên và chọn ít nhất một câu hỏi.'; return;
     }

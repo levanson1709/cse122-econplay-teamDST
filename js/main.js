@@ -3,6 +3,8 @@ import { calculateEquilibrium, setupGraph } from './graph.js';
 import { setupSimulation } from './simulation.js';
 import { setupExercise, renderResults } from './exercise.js';
 import { normalizeText } from './storage.js';
+import { setupTextNormalization } from './text-normalization.js';
+import { initializeMockData, loadRemoteCollections } from './api.js';
 import { setupTeacher } from './teacher.js';
 import { setupAdmin } from './admin.js';
 import { setupStudentDashboard } from './dashboard.js';
@@ -11,9 +13,28 @@ import { accountMenuMarkup, setupAccountMenu, setupProfilePage } from './profile
 import { setupStudio } from './studio.js';
 import { setupClassroom } from './classroom.js';
 
+try {
+  await initializeMockData();
+} catch (error) {
+  console.error('Không tải được dữ liệu mẫu ban đầu:', error);
+}
 await seedUsers();
 
 const page = document.body.dataset.page;
+const remoteDataByPage = {
+  'teacher-concepts': ['concepts'],
+  'teacher-exercises': ['exercises'],
+  'teacher-classroom': ['exercises'],
+  'teacher-dashboard': ['concepts', 'exercises'],
+  'admin-dashboard': ['concepts', 'exercises'],
+  exercise: ['exercises']
+};
+const loadingMessage = document.querySelector('#concept-empty, #exercise-empty');
+if (loadingMessage && remoteDataByPage[page]) {
+  loadingMessage.textContent = 'Đang tải dữ liệu từ MockAPI.io…';
+  loadingMessage.hidden = false;
+}
+await loadRemoteCollections(remoteDataByPage[page] || []);
 
 function renderHeader() {
   const target = document.querySelector('[data-component="header"]');
@@ -61,18 +82,6 @@ function renderFooter() {
 
 function showError(form, field, message) { const input = form.elements[field]; input?.classList.add('invalid'); const error = form.querySelector(`[data-error-for="${field}"]`); if (error) error.textContent = message; }
 function clearErrors(form) { form.querySelectorAll('.invalid').forEach(input => input.classList.remove('invalid')); form.querySelectorAll('.field-error').forEach(error => { error.textContent = ''; }); }
-
-function normalizeStaticText() {
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  const textNodes = [];
-  while (walker.nextNode()) textNodes.push(walker.currentNode);
-  textNodes.forEach(node => { node.nodeValue = normalizeText(node.nodeValue); });
-  document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(element => {
-    ['placeholder', 'aria-label', 'title'].forEach(attribute => {
-      if (element.hasAttribute(attribute)) element.setAttribute(attribute, normalizeText(element.getAttribute(attribute)));
-    });
-  });
-}
 
 function accountMessage(target, message, status = 'error') {
   target.textContent = message;
@@ -197,7 +206,7 @@ protectRolePage();
 protectAuthenticatedPage();
 renderHeader(); renderFooter(); setupLogin(); setupRegister(); setupPreview();
 document.addEventListener('econplay:user-updated', renderHeader);
-normalizeStaticText();
+setupTextNormalization();
 setupRoleCards(); setupProfilePage();
 setupGraph();
 setupSimulation();

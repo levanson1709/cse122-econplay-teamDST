@@ -1,3 +1,4 @@
+import { getAvailableRecords } from './api.js';
 import { deleteRecord, getData, normalizeText, saveData, updateRecord } from './storage.js';
 
 const ROLE_LABELS = { student: 'Sinh viên', teacher: 'Giảng viên', admin: 'Quản trị viên' };
@@ -10,8 +11,8 @@ function renderAdminDashboard() {
   const stats = document.querySelector('#admin-stats');
   if (!stats) return;
   const users = getData('users', []);
-  const concepts = getData('concepts', []);
-  const exercises = getData('exercises', []);
+  const concepts = getAvailableRecords('concepts');
+  const exercises = getAvailableRecords('exercises');
   const simulations = getData('simulations', []);
   const submissions = getData('submissions', []);
   stats.innerHTML = [

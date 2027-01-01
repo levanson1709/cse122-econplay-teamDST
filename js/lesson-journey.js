@@ -70,81 +70,6 @@ function setupExtendedSimulation(type) {
 
 const prompts = {
   'micro-2-1': {
-    question: 'Giá của một hàng hóa thông thường giảm khi các yếu tố khác giữ nguyên. Lượng cầu thế nào?',
-    options: ['Tăng', 'Giảm', 'Không đổi'], answer: 0,
-    reasons: ['Đúng. Di chuyển dọc đường cầu về phía lượng lớn hơn.', 'Giá giảm làm lượng cầu tăng.', 'Giá thay đổi làm lượng cầu thay đổi trong mô hình.']
-  },
-  'micro-2-2': {
-    question: 'Giá bán tăng trong khi chi phí không đổi. Lượng cung thường thế nào?',
-    options: ['Giảm', 'Tăng', 'Không đổi'], answer: 1,
-    reasons: ['Giá cao hơn khuyến khích cung thêm.', 'Đúng. Đây là di chuyển dọc đường cung.', 'Lượng cung phản ứng với giá trong mô hình.']
-  },
-  'micro-2-3': {
-    question: 'Chi phí đầu vào tăng trong khi giá bán giữ nguyên. Đường cung thường dịch thế nào?',
-    options: ['Sang phải', 'Sang trái', 'Không đổi'], answer: 1,
-    reasons: ['Chi phí tăng làm cung giảm.', 'Đúng. Tại cùng giá bán, nhà sản xuất cung ít hơn.', 'Chi phí là yếu tố dịch chuyển đường cung.']
-  },
-  'micro-2-4': {
-    question: 'Chỉ giá hàng hóa thay đổi. Điều gì xảy ra với đường cầu?',
-    options: ['Dịch chuyển', 'Di chuyển dọc đường', 'Biến mất'], answer: 1,
-    reasons: ['Dịch chuyển cần yếu tố ngoài giá của chính hàng hóa.', 'Đúng. Giá thay đổi làm lượng cầu thay đổi trên cùng đường.', 'Đường cầu vẫn mô tả quan hệ giá và lượng.']
-  },
-  'macro-2-1': {
-    question: 'Một hộ mua hàng nhập khẩu. Vì sao cần trừ nhập khẩu trong GDP theo chi tiêu?',
-    options: ['Để loại phần sản xuất ở nước ngoài', 'Vì hàng nhập khẩu không có giá trị', 'Để loại mọi tiêu dùng'], answer: 0,
-    reasons: ['Đúng. Chi tiêu có thể chứa hàng sản xuất ngoài nước.', 'Hàng nhập khẩu có giá trị kinh tế.', 'Tiêu dùng hàng sản xuất trong nước vẫn được tính.']
-  },
-  'macro-3-1': {
-    question: 'CPI tăng từ 100 lên 110. Sức mua của một đồng tiền thay đổi thế nào?',
-    options: ['Tăng', 'Giảm', 'Không đổi'], answer: 1,
-    reasons: ['Giá giỏ hàng tăng làm sức mua giảm.', 'Đúng. Một đồng tiền mua được ít hàng hơn.', 'CPI tăng làm sức mua thay đổi.']
-  },
-  'macro-4-1': {
-    question: 'Người ngừng tìm việc và không sẵn sàng làm việc thường nằm ở đâu?',
-    options: ['Trong lực lượng lao động', 'Ngoài lực lượng lao động', 'Trong số người có việc'], answer: 1,
-    reasons: ['Định nghĩa thông thường yêu cầu tìm việc và sẵn sàng làm việc.', 'Đúng. Người này nằm ngoài lực lượng lao động.', 'Không có thông tin cho thấy người đó đang làm việc.']
-  },
-  'micro-5-1': {
-    question: 'Với ngân sách và giá cố định, mua thêm hàng A có thể đòi hỏi điều gì?',
-    options: ['Giảm lượng hàng B', 'Tăng cả hai mà không giới hạn', 'Giá A tự giảm'], answer: 0,
-    reasons: ['Đúng. Ngân sách giới hạn tập hợp hàng có thể mua.', 'Tổng chi không thể vượt ngân sách.', 'Quyết định của một người không làm giá cố định trong mô hình thay đổi.']
-  },
-  'micro-6-1': {
-    question: 'Nếu lao động và vốn cùng tăng gấp đôi trong Q = 10√(LK), sản lượng thế nào?',
-    options: ['Tăng gấp đôi', 'Tăng gấp bốn', 'Không đổi'], answer: 0,
-    reasons: ['Đúng. √(2L × 2K) bằng 2√(LK).', 'Tích tăng bốn lần nhưng còn lấy căn bậc hai.', 'Cả hai đầu vào tăng nên sản lượng tăng.']
-  },
-  'macro-5-1': {
-    question: 'Trong mô hình minh họa, tổng cầu tăng khi tổng cung ngắn hạn giữ nguyên làm gì?',
-    options: ['GDP và mức giá tăng', 'GDP và mức giá giảm', 'Chỉ thất nghiệp tăng'], answer: 0,
-    reasons: ['Đúng. Giao điểm mới có sản lượng và mức giá cao hơn.', 'Tổng cầu dịch phải làm giao điểm dịch lên và sang phải.', 'Cần xét giao điểm tổng cung và tổng cầu.']
-  },
-  'micro-3-1': {
-    question: 'Giá trần thấp hơn giá cân bằng gây ra điều gì?',
-    options: ['Thiếu hụt', 'Dư thừa', 'Luôn cân bằng'], answer: 0,
-    reasons: ['Đúng. Lượng cầu vượt lượng cung ở mức giá trần.', 'Dư thừa thường xuất hiện với giá sàn ràng buộc.', 'Giá trần dưới cân bằng làm lượng mua và bán khác nhau.']
-  },
-  'micro-4-1': {
-    question: 'Trị tuyệt đối độ co giãn cầu bằng 2 cho biết điều gì khi giá tăng 1%?',
-    options: ['Lượng cầu giảm khoảng 2%', 'Lượng cầu tăng 2%', 'Giá giảm 2%'], answer: 0,
-    reasons: ['Đúng. Với thay đổi nhỏ, lượng cầu giảm khoảng 2%.', 'Cầu dốc xuống nên lượng cầu giảm khi giá tăng.', 'Độ co giãn đo phản ứng của lượng cầu với giá.']
-  },
-  'macro-2-1': {
-    question: 'Khi các thành phần khác giữ nguyên, chi tiêu công tăng làm GDP theo phương pháp chi tiêu thay đổi thế nào?',
-    options: ['Tăng', 'Giảm', 'Không đổi'], answer: 0,
-    reasons: ['Đúng. G là một thành phần cộng của GDP.', 'Chi tiêu công được cộng vào GDP.', 'Khi các thành phần khác cố định, G tăng làm GDP tăng.']
-  },
-  'macro-3-1': {
-    question: 'CPI tăng từ 100 lên 105 tương ứng mức lạm phát bao nhiêu?',
-    options: ['5%', '105%', '0,05%'], answer: 0,
-    reasons: ['Đúng. (105 − 100) / 100 × 100 = 5%.', '105 là mức chỉ số mới, chưa phải tỷ lệ thay đổi.', '0,05 là tỷ lệ dạng thập phân, tương ứng 5%.']
-  },
-  'macro-4-1': {
-    question: 'Nếu số người thất nghiệp tăng và lực lượng lao động không đổi, tỷ lệ thất nghiệp thế nào?',
-    options: ['Tăng', 'Giảm', 'Không đổi'], answer: 0,
-    reasons: ['Đúng. Tử số tăng trong khi mẫu số giữ nguyên.', 'Tỷ lệ bằng số người thất nghiệp chia lực lượng lao động.', 'Khi mẫu số không đổi, tử số tăng làm tỷ lệ tăng.']
-  },
-  'micro-2-1': {
     question: 'Nếu giá giảm và các yếu tố khác giữ nguyên, lượng cầu thay đổi thế nào?',
     options: ['Tăng', 'Giảm', 'Đường cầu dịch sang phải'],
     answer: 0,
@@ -167,8 +92,139 @@ const prompts = {
     options: ['Di chuyển dọc đường cong', 'Dịch chuyển cả hai đường', 'Luôn giữ nguyên lượng'],
     answer: 0,
     reasons: ['Đúng. Giá thay đổi tạo di chuyển dọc đường cong.', 'Các yếu tố ngoài giá mới làm dịch chuyển đường cong.', 'Lượng thay đổi theo giá trong mô hình này.']
+  },
+  'micro-3-1': {
+    question: 'Giá trần thấp hơn giá cân bằng gây ra điều gì?',
+    options: ['Thiếu hụt', 'Dư thừa', 'Luôn cân bằng'], answer: 0,
+    reasons: ['Đúng. Lượng cầu vượt lượng cung ở mức giá trần.', 'Dư thừa thường xuất hiện với giá sàn ràng buộc.', 'Giá trần dưới cân bằng làm lượng mua và bán khác nhau.']
+  },
+  'micro-4-1': {
+    question: 'Trị tuyệt đối độ co giãn cầu bằng 2 cho biết điều gì khi giá tăng 1%?',
+    options: ['Lượng cầu giảm khoảng 2%', 'Lượng cầu tăng 2%', 'Giá giảm 2%'], answer: 0,
+    reasons: ['Đúng. Với thay đổi nhỏ, lượng cầu giảm khoảng 2%.', 'Cầu dốc xuống nên lượng cầu giảm khi giá tăng.', 'Độ co giãn đo phản ứng của lượng cầu với giá.']
+  },
+  'micro-5-1': {
+    question: 'Với ngân sách và giá cố định, mua thêm hàng A có thể đòi hỏi điều gì?',
+    options: ['Giảm lượng hàng B', 'Tăng cả hai mà không giới hạn', 'Giá A tự giảm'], answer: 0,
+    reasons: ['Đúng. Ngân sách giới hạn tập hợp hàng có thể mua.', 'Tổng chi không thể vượt ngân sách.', 'Quyết định của một người không làm giá cố định trong mô hình thay đổi.']
+  },
+  'micro-6-1': {
+    question: 'Nếu lao động và vốn cùng tăng gấp đôi trong Q = 10√(LK), sản lượng thế nào?',
+    options: ['Tăng gấp đôi', 'Tăng gấp bốn', 'Không đổi'], answer: 0,
+    reasons: ['Đúng. √(2L × 2K) bằng 2√(LK).', 'Tích tăng bốn lần nhưng còn lấy căn bậc hai.', 'Cả hai đầu vào tăng nên sản lượng tăng.']
+  },
+  'macro-2-1': {
+    question: 'Một hộ mua hàng nhập khẩu. Vì sao cần trừ nhập khẩu trong GDP theo chi tiêu?',
+    options: ['Để loại phần sản xuất ở nước ngoài', 'Vì hàng nhập khẩu không có giá trị', 'Để loại mọi tiêu dùng'], answer: 0,
+    reasons: ['Đúng. Chi tiêu có thể chứa hàng sản xuất ngoài nước.', 'Hàng nhập khẩu có giá trị kinh tế.', 'Tiêu dùng hàng sản xuất trong nước vẫn được tính.']
+  },
+  'macro-3-1': {
+    question: 'CPI tăng từ 100 lên 110. Sức mua của một đồng tiền thay đổi thế nào?',
+    options: ['Tăng', 'Giảm', 'Không đổi'], answer: 1,
+    reasons: ['Giá giỏ hàng tăng làm sức mua giảm.', 'Đúng. Một đồng tiền mua được ít hàng hơn.', 'CPI tăng làm sức mua thay đổi.']
+  },
+  'macro-4-1': {
+    question: 'Người ngừng tìm việc và không sẵn sàng làm việc thường nằm ở đâu?',
+    options: ['Trong lực lượng lao động', 'Ngoài lực lượng lao động', 'Trong số người có việc'], answer: 1,
+    reasons: ['Định nghĩa thông thường yêu cầu tìm việc và sẵn sàng làm việc.', 'Đúng. Người này nằm ngoài lực lượng lao động.', 'Không có thông tin cho thấy người đó đang làm việc.']
+  },
+  'macro-5-1': {
+    question: 'Trong mô hình minh họa, tổng cầu tăng khi tổng cung ngắn hạn giữ nguyên làm gì?',
+    options: ['GDP và mức giá tăng', 'GDP và mức giá giảm', 'Chỉ thất nghiệp tăng'], answer: 0,
+    reasons: ['Đúng. Giao điểm mới có sản lượng và mức giá cao hơn.', 'Tổng cầu dịch phải làm giao điểm dịch lên và sang phải.', 'Cần xét giao điểm tổng cung và tổng cầu.']
   }
 };
+
+export function getPredictionPrompt(lessonId, extendedItem = null) {
+  if (prompts[lessonId]) return prompts[lessonId];
+  if (extendedItem?.prediction && Array.isArray(extendedItem.prediction)) {
+    const [question, options, answer, reasons] = extendedItem.prediction;
+    return { question, options, answer, reasons };
+  }
+  return null;
+}
+
+export function mountLessonPrediction(lessonId, prompt, targetElement, { getProgress, saveProgress }) {
+  if (!prompt || !targetElement) return;
+  const groupName = `lesson-prediction-${lessonId}`;
+  const box = document.createElement('section');
+  box.className = 'concept-note lesson-prediction';
+  box.innerHTML = `<p class="eyebrow">Dự đoán trước khi khám phá</p>
+    <fieldset class="studio-options"><legend>${normalizeText(prompt.question)}</legend>
+    ${prompt.options.map((option, index) => `<label><input type="radio" name="${groupName}" value="${index}"> ${normalizeText(option)}</label>`).join('')}</fieldset>
+    <button type="button" class="button button-ghost" data-prediction-check>Kiểm tra dự đoán</button>
+    <p data-prediction-feedback aria-live="polite"></p>`;
+  targetElement.before(box);
+  box.querySelector('[data-prediction-check]').addEventListener('click', () => {
+    const selected = box.querySelector(`input[name="${groupName}"]:checked`);
+    const feedback = box.querySelector('[data-prediction-feedback]');
+    if (!selected) { feedback.textContent = 'Hãy chọn một dự đoán.'; return; }
+    const index = Number(selected.value);
+    feedback.textContent = normalizeText(prompt.reasons[index] || '');
+    const prior = getProgress() || {};
+    saveProgress(prior.state || 'in-progress', { ...prior, lastPredictionCorrect: index === prompt.answer, lastStudiedAt: new Date().toISOString() });
+  });
+}
+
+export function mountExtendedModelPanel(type, container, prefix = type) {
+  const model = extendedModels[type];
+  if (!model || !container) return;
+  const panel = document.createElement('details');
+  panel.className = 'lesson-extended-model';
+  panel.innerHTML = `<summary>Mô phỏng mở rộng (so sánh Ban đầu – Hiện tại): ${normalizeText(model.title)}</summary>
+    <section class="lesson-simulation">
+      <p class="eyebrow">Mô hình tương tác bổ sung</p>
+      <h4>${normalizeText(model.title)}</h4>
+      <p>${normalizeText(model.note)}</p>
+      ${model.fields.map(([key, label, value, min, max]) => {
+        const step = key === 'mpc' ? 0.1 : type === 'open' && key === 'rate' ? 100 : key === 'rate' ? 0.5 : 1;
+        const inputId = `extended-${prefix}-${key}`;
+        return `<label for="${inputId}">${normalizeText(label)}: <strong data-extended-output="${key}">${value}</strong></label>
+          <input id="${inputId}" data-extended-field="${key}" type="range" min="${min}" max="${max}" step="${step}" value="${value}">`;
+      }).join('')}
+      <div data-extended-chart></div>
+      <p class="concept-note" data-extended-result aria-live="polite"></p>
+      <button type="button" class="button button-ghost" data-extended-reset>Đặt lại</button>
+      <button type="button" class="button button-ghost" data-extended-example>Thử tình huống mẫu</button>
+      <p class="simulation-assumption">Kết quả dựa trên các giả định của mô hình minh họa.</p>
+    </section>`;
+  container.after(panel);
+  const baseline = Object.fromEntries(model.fields.map(([key, , value]) => [key, value]));
+  const update = () => {
+    const values = {};
+    for (const [key, , , min, max] of model.fields) {
+      const input = panel.querySelector(`[data-extended-field="${key}"]`);
+      values[key] = Math.min(max, Math.max(min, Number(input.value)));
+      panel.querySelector(`[data-extended-output="${key}"]`).textContent = values[key].toLocaleString('vi-VN');
+    }
+    panel.querySelector('[data-extended-result]').textContent = normalizeText(model.calculate(values));
+    const initialMetrics = extendedMetrics(type, baseline);
+    const metrics = extendedMetrics(type, values);
+    panel.querySelector('[data-extended-chart]').innerHTML = `<p>So sánh từng chỉ số theo thang riêng. Xám là ban đầu, xanh là hiện tại.</p>
+      <table class="data-table"><thead><tr><th>Chỉ số</th><th>Ban đầu</th><th>Hiện tại</th><th>So sánh</th></tr></thead>
+      <tbody>${metrics.map(([label, value], index) => {
+        const initial = initialMetrics[index][1];
+        const max = Math.max(1, Math.abs(initial), Math.abs(value));
+        const signed = initial < 0 || value < 0;
+        const zero = signed ? 110 : 0, scale = (signed ? 105 : 210) / max;
+        const bar = (n, y, color) => `<rect x="${n < 0 ? zero + n * scale : zero}" y="${y}" width="${Math.abs(n) * scale}" height="9" fill="${color}"/>`;
+        return `<tr><th scope="row">${label}</th><td>${initial.toLocaleString('vi-VN', { maximumFractionDigits: 2 })}</td>
+          <td>${value.toLocaleString('vi-VN', { maximumFractionDigits: 2 })}</td>
+          <td><svg viewBox="0 0 215 26" role="img" aria-label="Ban đầu ${initial}, hiện tại ${value}">
+          ${bar(initial, 2, '#9ca3af')}${bar(value, 15, '#2563eb')}<path d="M${zero} 0 V26" stroke="currentColor"/></svg></td></tr>`;
+      }).join('')}</tbody></table>`;
+  };
+  panel.querySelectorAll('[data-extended-field]').forEach(input => input.addEventListener('input', update));
+  panel.querySelector('[data-extended-reset]').addEventListener('click', () => {
+    model.fields.forEach(([key, , value]) => { panel.querySelector(`[data-extended-field="${key}"]`).value = value; });
+    update();
+  });
+  panel.querySelector('[data-extended-example]').addEventListener('click', () => {
+    model.fields.forEach(([key], index) => { panel.querySelector(`[data-extended-field="${key}"]`).value = extendedExamples[type][index]; });
+    update();
+  });
+  update();
+}
 
 const macroModels = {
   gdp: { title: 'GDP theo phương pháp chi tiêu', formula: 'GDP = C + I + G + X − M', fields: [['consumption', 'Tiêu dùng', 600], ['investment', 'Đầu tư', 180], ['government', 'Chi tiêu công', 200], ['exports', 'Xuất khẩu', 80], ['imports', 'Nhập khẩu', 60]] },

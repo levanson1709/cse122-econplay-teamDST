@@ -1,4 +1,5 @@
 import { getData, saveData, normalizeText } from './storage.js';
+import { getAvailableRecords, getCollectionState, isRemoteFallback, parseOptions } from './api.js';
 
 const QUESTIONS = [
   { topic: 'Cung cầu cơ bản', difficulty: 'Cơ bản', question: 'Cho Qd = 100 − 2P và Qs = 20 + 2P. Giá cân bằng P* bằng bao nhiêu?', options: ['10', '20', '30', '40'], answer: 1, steps: ['Tại cân bằng: Qd = Qs.', '100 − 2P = 20 + 2P.', '80 = 4P, do đó P* = 20.'] },
@@ -20,7 +21,7 @@ const escapeText = value => normalizeText(String(value ?? '')).replace(/[&<>"']/
 
 export function exerciseFromRecord(record) {
   if (!record || !String(record.question || '').trim() || !normalizeAnswer(record.correctAnswer)) return null;
-  const options = Array.isArray(record.options) ? record.options.map(String).filter(option => option.trim()) : [];
+  const options = parseOptions(record.options).map(option => option.trim()).filter(Boolean);
   if (!options.length && record.type === 'true-false') options.push('Đúng', 'Sai');
   const answer = options.findIndex(option => normalizeAnswer(option) === normalizeAnswer(record.correctAnswer));
   if (options.length && (options.length < 2 || answer < 0)) return null;
@@ -88,24 +89,42 @@ function finishExercise() {
 
 export function setupExercise() {
   const form = document.querySelector('#exercise-form');
-  if (!form) return;
+  const next = document.querySelector('#next-question');
+  if (!form || !next) return;
   const bank = document.querySelector('#exercise-bank');
   const note = document.querySelector('#exercise-bank-note');
   const topics = getData('topics', []);
-  const teacherQuestions = getData('exercises', []).map(exerciseFromRecord).filter(Boolean)
-    .map(question => ({ ...question, topic: topics.find(topic => Number(topic.id) === Number(question.topicId))?.title || 'Chưa phân loại' }));
-  bank.querySelector('[value="teacher"]').disabled = !teacherQuestions.length;
-  note.textContent = teacherQuestions.length ? `${teacherQuestions.length} câu hợp lệ trong ngân hàng trên thiết bị này.` : 'Chưa có câu hỏi hợp lệ trong ngân hàng giảng viên.';
-  bank.addEventListener('change', () => {
-    questions = bank.value === 'teacher' && teacherQuestions.length ? teacherQuestions : QUESTIONS;
-    bankTitle = questions === QUESTIONS ? 'Luyện tập cung cầu' : 'Ngân hàng giảng viên';
-    currentIndex = 0; score = 0; answered = false; finished = false; topicScores = new Map(); startedAt = Date.now();
-    form.hidden = false;
-    document.querySelector('#exercise-summary').hidden = true;
-    renderQuestion();
-  });
+  const remoteState = getCollectionState('exercises');
+  const fallback = isRemoteFallback('exercises');
+  const teacherQuestions = getAvailableRecords('exercises').map(exerciseFromRecord).filter(Boolean)
+    .map(question => ({ ...question, topic: topics.find(topic => String(topic.id) === String(question.topicId))?.title || 'Chưa phân loại' }));
+  if (bank) {
+    const teacherOption = bank.querySelector('[value="teacher"]');
+    if (teacherOption) teacherOption.disabled = !teacherQuestions.length;
+    bank.addEventListener('change', () => {
+      questions = bank.value === 'teacher' && teacherQuestions.length ? teacherQuestions : QUESTIONS;
+      bankTitle = questions === QUESTIONS ? 'Luyện tập cung cầu' : 'Ngân hàng giảng viên';
+      currentIndex = 0; score = 0; answered = false; finished = false; topicScores = new Map(); startedAt = Date.now();
+      form.hidden = false;
+      document.querySelector('#exercise-summary').hidden = true;
+      renderQuestion();
+    });
+  }
+  if (note) {
+    if (teacherQuestions.length) {
+      const sourceNote = fallback
+        ? (remoteState.status === 'error' ? 'dự phòng LocalStorage do không kết nối được MockAPI.io' : 'LocalStorage')
+        : 'MockAPI.io';
+      note.textContent = `${teacherQuestions.length} câu hợp lệ trong ngân hàng giảng viên (${sourceNote}).`;
+    } else {
+      note.textContent = remoteState.status === 'error'
+        ? `${remoteState.message} Bạn vẫn có thể làm bộ câu hỏi Cung cầu cơ bản.`
+        : 'Chưa có câu hỏi hợp lệ trong ngân hàng giảng viên.';
+    }
+  }
   form.addEventListener('submit', checkAnswer);
-  document.querySelector('#next-question').addEventListener('click', () => {
+  next.addEventListener('click', () => {
+    if (!answered) return;
     if (currentIndex < questions.length - 1) { currentIndex += 1; renderQuestion(); }
     else finishExercise();
   });
@@ -118,7 +137,7 @@ export function renderResults() {
   const user = JSON.parse(localStorage.getItem('econplay_currentUser') || 'null');
   const records = getData('submissions', []).filter(record => !user || record.userId === user.id).sort((first, second) => second.id - first.id);
   document.querySelector('#result-empty').hidden = records.length > 0;
-  target.innerHTML = records.map(record => `<tr><td>${record.title}</td><td>${new Date(record.submittedAt).toLocaleDateString('vi-VN')}</td><td>${record.score}/${record.total}</td><td>${Math.round(record.score / record.total * 100)}%</td><td>${record.accuracy}%</td></tr>`).join('');
+  target.innerHTML = records.map(record => `<tr><td>${escapeText(record.title)}</td><td>${new Date(record.submittedAt).toLocaleDateString('vi-VN')}</td><td>${record.score}/${record.total}</td><td>${Math.round(record.score / record.total * 100)}%</td><td>${record.accuracy}%</td></tr>`).join('');
   const average = records.length ? Math.round(records.reduce((sum, record) => sum + record.accuracy, 0) / records.length) : 0;
   document.querySelector('#result-overview').innerHTML = `<article><span>Số lần luyện tập</span><strong>${records.length}</strong></article><article><span>Điểm trung bình</span><strong>${average}%</strong></article><article><span>Câu đúng gần nhất</span><strong>${records[0] ? `${records[0].score}/${records[0].total}` : '—'}</strong></article>`;
 }

@@ -21,7 +21,7 @@ export function learningSummary({ lessons = [], attempts = [], submissions = [],
     for (const topic of submission.topicScores || []) add(findKnowledge(topic.topic), topic.correct, topic.total);
   }
   for (const lesson of lessons) {
-    if (Number.isFinite(lesson.lastScore) && [0, 100].includes(lesson.lastScore)) {
+    if (Number.isFinite(lesson.lastScore) && lesson.lastScore >= 0 && lesson.lastScore <= 100) {
       add(knowledgeForLesson(lesson.lessonId), lesson.lastScore / 100, 1);
     }
   }

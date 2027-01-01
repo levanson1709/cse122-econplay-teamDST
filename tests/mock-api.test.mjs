@@ -1,6 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BASE_URL, mockRequest, parseOptions, getCollectionRecords, getCollectionState, loadRemoteCollections } from '../js/api.js';
+import {
+  BASE_URL, mockRequest, parseOptions, getCollectionRecords, getCollectionState,
+  loadRemoteCollections, getAvailableRecords, isRemoteFallback, saveHybridRecord, deleteHybridRecord
+} from '../js/api.js';
+import { exerciseFromRecord } from '../js/exercise.js';
+
+const memoryStorage = new Map();
+if (!globalThis.localStorage) {
+  globalThis.localStorage = {
+    getItem: key => memoryStorage.get(key) ?? null,
+    setItem: (key, value) => memoryStorage.set(key, String(value)),
+    removeItem: key => memoryStorage.delete(key)
+  };
+}
 
 test('remote CRUD uses MockAPI and accepts string IDs and options', async () => {
   const rows = { concepts: [], exercises: [] };
@@ -35,5 +48,31 @@ test('remote CRUD uses MockAPI and accepts string IDs and options', async () => 
     globalThis.fetch = async () => { throw Error('offline'); };
     await loadRemoteCollections(['concepts']);
     assert.equal(getCollectionState('concepts').status, 'error');
+  } finally { globalThis.fetch = previousFetch; }
+});
+
+test('hybrid fallback uses LocalStorage when MockAPI is offline and parses JSON string options', async () => {
+  const previousFetch = globalThis.fetch;
+  globalThis.fetch = async () => { throw Error('offline'); };
+  try {
+    await loadRemoteCollections(['concepts', 'exercises']);
+    assert.equal(isRemoteFallback('concepts'), true);
+    assert.equal(isRemoteFallback('exercises'), true);
+    const saved = await saveHybridRecord('exercises', {
+      title: 'Câu hỏi offline',
+      question: 'Giá cân bằng của Qd = 100 - 2P và Qs = 20 + 2P?',
+      type: 'multiple-choice',
+      options: ['10', '20', '30', '40'],
+      correctAnswer: '20',
+      explanation: 'Qd = Qs => P* = 20.',
+      topicId: 1
+    }, false);
+    assert.equal(saved.source, 'local');
+    assert.ok(getAvailableRecords('exercises').some(item => item.id === saved.record.id));
+    const parsedFromJsonString = exerciseFromRecord({ ...saved.record, options: '["10","20","30","40"]' });
+    assert.equal(parsedFromJsonString.answer, 1);
+    const deleted = await deleteHybridRecord('exercises', saved.record.id);
+    assert.equal(deleted.source, 'local');
+    assert.ok(!getAvailableRecords('exercises').some(item => item.id === saved.record.id));
   } finally { globalThis.fetch = previousFetch; }
 });

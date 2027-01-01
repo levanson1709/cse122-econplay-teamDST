@@ -101,7 +101,7 @@ test('story comparisons retain units and use a shared index', () => {
 });
 
 test('knowledge links and recommendations use real lessons and assessed results', () => {
-  const lessons = [...readJson('data/lessons.json'), ...readJson('data/extended-lessons.json')];
+  const lessons = readJson('data/lessons.json');
   for (const node of knowledgeNodes) {
     assert.ok(lessons.some(lesson => lesson.id === node.lessonId), node.id);
     assert.ok(node.answer >= 0 && node.answer < node.options.length);
@@ -134,14 +134,17 @@ test('discovery answers are computed from the same models used for exploration',
 
 test('curriculum coverage and interactive models', () => {
   const curriculum = readJson('data/curriculum.json');
-  const lessons = [...readJson('data/lessons.json'), ...readJson('data/extended-lessons.json')];
+  const lessons = readJson('data/lessons.json');
+  const extendedLessons = readJson('data/extended-lessons.json');
   assert.equal(new Set(lessons.map(lesson => lesson.id)).size, lessons.length);
+  assert.equal(lessons.length, 69);
   for (const course of curriculum) {
     for (const chapter of course.chapters) {
       assert.ok(lessons.some(lesson => lesson.courseId === course.courseId && lesson.chapterId === chapter.id), chapter.id);
     }
   }
-  for (const lesson of readJson('data/extended-lessons.json')) {
+  for (const lesson of extendedLessons) {
+    assert.ok(lessons.some(item => item.id === lesson.id), 'extended supplement maps to real lesson: ' + lesson.id);
     const model = extendedModels[lesson.type];
     assert.ok(model, lesson.id);
     const defaults = Object.fromEntries(model.fields.map(([key, , value]) => [key, value]));
