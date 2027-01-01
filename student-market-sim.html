@@ -13,9 +13,31 @@
     <p class="eyebrow">Phòng thực hành · Chính sách</p>
     <h1 class="workspace-title">Chính sách <span>thay đổi thị trường</span></h1>
     <p class="workspace-intro">Chọn một kịch bản và thay đổi mức can thiệp để quan sát giá, lượng giao dịch và tác động lên người mua, người bán.</p>
-    <div class="workspace-grid">
-      <section class="workspace-panel parameter-panel">
-        <p class="eyebrow">Thiết lập mô phỏng</p>
+    <div class="workspace-grid simulation-layout">
+      <section class="workspace-panel simulation-results" aria-labelledby="scenario-title">
+        <div class="panel-heading"><div><p class="eyebrow">Đồ thị cung – cầu</p><h2 id="scenario-title">Thị trường cân bằng</h2></div><span class="live-badge"><i></i> Đang cập nhật</span></div>
+        <div class="market-chart-wrap">
+          <svg id="market-chart" class="market-chart" viewBox="0 0 800 500" role="img" aria-labelledby="market-chart-title market-chart-description">
+            <title id="market-chart-title">Đồ thị mô phỏng cung và cầu</title>
+            <desc id="market-chart-description">Đồ thị hiển thị đường cung, đường cầu, cân bằng ban đầu và tác động của chính sách.</desc>
+            <g id="market-chart-content"></g>
+          </svg>
+          <div class="market-legend" aria-label="Chú giải đồ thị">
+            <span><i class="legend-demand"></i> Cầu (D)</span><span><i class="legend-supply"></i> Cung (S)</span><span><i class="legend-base"></i> Cân bằng ban đầu</span><span><i class="legend-policy"></i> Tác động chính sách</span>
+          </div>
+          <p class="chart-hint">Di chuột hoặc dùng phím Tab tới các đường và điểm để xem chú thích.</p>
+        </div>
+        <div class="result-grid simulation-metrics" aria-live="polite">
+          <div><span>Giá người mua trả (P<sub>b</sub>)</span><strong id="buyer-price">20</strong><small id="buyer-change">Không đổi so với ban đầu</small></div>
+          <div><span>Giá người bán nhận (P<sub>s</sub>)</span><strong id="seller-price">20</strong><small id="seller-change">Không đổi so với ban đầu</small></div>
+          <div><span>Lượng giao dịch (Q)</span><strong id="market-quantity">60</strong><small id="quantity-change">Không đổi so với ban đầu</small></div>
+          <div><span>Thiếu hụt / dư thừa</span><strong id="market-gap">0</strong><small id="market-quantity-note">Lượng mua và bán bằng nhau</small></div>
+        </div>
+        <div class="policy-outcomes" id="policy-outcomes" aria-live="polite"></div>
+        <p class="incidence-note" id="tax-incidence"></p>
+      </section>
+      <aside class="workspace-panel parameter-panel simulation-controls">
+        <p class="eyebrow">Phòng thực hành</p>
         <h2>Kịch bản thị trường</h2>
         <label class="field-label" for="scenario-select">Chọn chính sách</label>
         <select id="scenario-select" class="select-field">
@@ -27,27 +49,23 @@
         </select>
         <div class="simulation-inputs">
           <label for="policy-value" id="policy-label">Mức chính sách</label>
-          <input id="policy-value" type="number" min="0" step="1" value="0">
+          <div class="policy-range-row"><input id="policy-range" type="range" min="0" max="50" step="1" value="0" aria-label="Điều chỉnh mức chính sách"><output id="policy-value-output" for="policy-range">0</output></div>
+          <input id="policy-value" type="number" min="0" max="50" step="1" value="0">
           <small id="policy-help">Mặc định 0: không có can thiệp chính sách.</small>
         </div>
-        <div class="simulation-equations"><span>Cầu</span><strong>Qd = 100 − 2P</strong><span>Cung</span><strong>Qs = 20 + 2P</strong></div>
+        <div class="simulation-equations"><span>Hàm cầu</span><strong>Q<sub>d</sub> = 100 − 2P</strong><span>Hàm cung</span><strong>Q<sub>s</sub> = 20 + 2P</strong></div>
+        <fieldset class="prediction-box">
+          <legend>Dự đoán trước khi xem kết quả</legend>
+          <p id="prediction-question">Khi chưa có can thiệp, thị trường ở trạng thái nào?</p>
+          <label><input type="radio" name="simulation-prediction" value="lower"> Giá hoặc sản lượng giảm</label>
+          <label><input type="radio" name="simulation-prediction" value="higher"> Giá hoặc sản lượng tăng</label>
+          <label><input type="radio" name="simulation-prediction" value="balanced"> Cung bằng cầu tại cân bằng</label>
+          <button class="button button-ghost button-wide" id="check-prediction" type="button">Kiểm tra dự đoán</button>
+          <p id="prediction-feedback" class="prediction-feedback" aria-live="polite"></p>
+        </fieldset>
         <button class="button button-primary button-wide" id="run-simulation" type="button">Cập nhật mô phỏng <span>↻</span></button>
-      </section>
-      <section class="workspace-panel simulation-results" aria-live="polite">
-        <div class="panel-heading"><div><p class="eyebrow">Kết quả tức thời</p><h2 id="scenario-title">Thị trường cân bằng</h2></div><span class="live-badge"><i></i> Live</span></div>
-        <div class="result-grid">
-          <div><span>Giá người mua</span><strong id="buyer-price">20</strong></div>
-          <div><span>Giá người bán nhận</span><strong id="seller-price">20</strong></div>
-          <div><span>Lượng giao dịch</span><strong id="market-quantity">60</strong></div>
-          <div><span>Thiếu hụt / dư thừa</span><strong id="market-gap">0</strong></div>
-        </div>
-        <div class="simulation-chart" aria-label="Minh họa khoảng cách giữa cung và cầu">
-          <div class="bar-row"><span>Cầu tại mức giá</span><div class="bar-track"><i id="demand-bar"></i></div><strong id="demand-result">60</strong></div>
-          <div class="bar-row"><span>Cung tại mức giá</span><div class="bar-track"><i id="supply-bar"></i></div><strong id="supply-result">60</strong></div>
-        </div>
-        <div class="concept-note"><strong>Kết luận</strong><p id="simulation-explanation">Không có can thiệp: thị trường đạt cân bằng tại mức giá và sản lượng giao dịch tự do.</p></div>
-        <p class="incidence-note" id="tax-incidence"></p>
-      </section>
+      </aside>
+      <section class="concept-note simulation-insight" aria-live="polite"><strong id="simulation-insight-title">Phân tích kết quả</strong><p id="simulation-explanation">Không có can thiệp: thị trường đạt cân bằng tại mức giá và sản lượng giao dịch tự do.</p><p id="simulation-explore" class="simulation-explore"></p></section>
     </div>
     <nav class="workspace-next"><a class="text-link" href="student-graph.html">← Quay lại biểu đồ</a><a class="button button-primary" href="student-exercise.html">Luyện tập kiến thức <span>→</span></a></nav>
   </main>

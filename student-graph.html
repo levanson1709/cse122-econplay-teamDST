@@ -23,6 +23,8 @@
           <svg id="equilibrium-graph" viewBox="0 0 640 380" role="img" aria-label="Biểu đồ tương tác cung cầu">
             <g id="graph-grid"></g>
             <g id="graph-axes"></g>
+            <path id="graph-reference-demand" class="reference-line"></path>
+            <path id="graph-reference-supply" class="reference-line"></path>
             <path id="graph-demand" class="demand-line"></path>
             <path id="graph-supply" class="supply-line"></path>
             <line id="graph-guide-x" class="guide-line"></line>
@@ -36,10 +38,12 @@
             <text x="535" y="310" class="curve-label demand-label">D</text>
           </svg>
         </div>
+        <p class="chart-hint">Nét đứt thể hiện đường cung và cầu ban đầu.</p>
         <div class="equilibrium-results" aria-live="polite">
           <div><span>Giá cân bằng (P*)</span><strong id="equilibrium-price">—</strong></div>
           <div><span>Sản lượng cân bằng (Q*)</span><strong id="equilibrium-quantity">—</strong></div>
         </div>
+        <p id="graph-comparison" class="concept-note" aria-live="polite"></p>
       </section>
       <aside class="workspace-panel parameter-panel">
         <p class="eyebrow">Tham số thị trường</p>
@@ -56,8 +60,22 @@
           <input id="parameter-d" name="d" type="number" min="0.01" step="0.1" value="2">
           <p id="graph-error" class="form-message error" role="alert"></p>
         </form>
+        <label class="field-label" for="graph-preset">Tình huống mẫu</label>
+        <select id="graph-preset" class="select-field">
+          <option value="base">Thị trường ban đầu</option>
+          <option value="income">Thu nhập tăng, hàng hóa thông thường</option>
+          <option value="substitute">Giá hàng thay thế tăng</option>
+          <option value="cost">Chi phí sản xuất tăng</option>
+        </select>
+        <p id="graph-preset-note" class="chart-hint"></p>
+        <div class="equilibrium-results" aria-live="polite">
+          <div><span>Độ co giãn cầu theo giá (trị tuyệt đối)</span><strong id="demand-elasticity">—</strong></div>
+          <div><span>Độ co giãn cung theo giá</span><strong id="supply-elasticity">—</strong></div>
+        </div>
+        <button class="button button-ghost button-wide" id="graph-reset" type="button">Đặt lại mô hình</button>
         <div class="concept-note"><strong>Điều gì đang xảy ra?</strong><p id="graph-explanation">Tại điểm cân bằng, lượng người mua muốn mua bằng lượng người bán muốn bán.</p></div>
         <a class="button button-primary button-wide" href="student-market-sim.html">Tiếp tục mô phỏng thị trường <span>→</span></a>
+        <a class="text-link" href="student-studio.html#cases">Khám phá tình huống thực tế →</a>
       </aside>
     </div>
   </main>

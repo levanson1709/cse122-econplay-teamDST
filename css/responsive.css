@@ -15,6 +15,11 @@
   .main-nav.open { display: flex; position: absolute; top: 70px; left: 0; right: 0; background: var(--color-bg); padding: 20px; flex-direction: column; align-items: start; margin: 0; border-bottom: 1px solid var(--color-line); gap: 15px; }
   .header-actions.open { display: flex; position: absolute; top: 230px; left: 0; right: 0; background: var(--color-bg); padding: 0 20px 20px; margin: 0; border-bottom: 1px solid var(--color-line); justify-content: flex-start; }
   .workspace-grid { grid-template-columns: 1fr; }
+  .student-studio-page .studio-layout { grid-template-columns: minmax(0, 1fr); }
+  .student-studio-page .studio-nav { display: flex; flex-wrap: wrap; }
+  .student-market-sim-page .simulation-layout { grid-template-columns: minmax(0, 1fr); }
+  .student-market-sim-page .simulation-controls { position: static; }
+  .student-market-sim-page .market-chart { min-height: 300px; }
   .teacher-link-grid { grid-template-columns: repeat(2, 1fr); }
   .teacher-concept-manage-page .teacher-manage-grid, .teacher-sim-build-page .teacher-manage-grid, .teacher-exercise-build-page .teacher-manage-grid { grid-template-columns: 1fr; }
   .admin-user-management-page .admin-toolbar { grid-template-columns: 1fr 1fr; }
@@ -58,6 +63,12 @@
   .workspace-panel { padding: 19px; }
   .result-overview { grid-template-columns: 1fr; }
   .workspace-next { align-items: stretch; flex-direction: column; }
+  .student-market-sim-page .market-chart-wrap { overflow-x: auto; margin-right: -8px; }
+  .student-market-sim-page .market-chart { min-width: 620px; min-height: 280px; }
+  .student-market-sim-page .simulation-metrics { grid-template-columns: 1fr 1fr; }
+  .student-market-sim-page .market-legend { gap: 9px 13px; }
+  .student-market-sim-page .market-chart-wrap::-webkit-scrollbar { height: 7px; }
+  .student-market-sim-page .market-chart-wrap::-webkit-scrollbar-thumb { border-radius: 8px; background: #d3d0c7; }
   .exercise-panel { padding: 22px 18px; }
   .panel-heading h2 { font-size: 21px; }
   .bar-row { grid-template-columns: 95px 1fr 40px; }

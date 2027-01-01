@@ -107,6 +107,7 @@ function setupConfig() {
   form.elements.announcement.value = settings.announcement;
   form.elements.defaultTopic.value = settings.defaultTopic;
   form.elements.maintenanceMode.checked = Boolean(settings.maintenanceMode);
+  form.elements.tutorEnabled.checked = settings.tutorEnabled !== false;
   form.addEventListener('submit', event => {
     event.preventDefault();
     const siteName = normalizeText(form.elements.siteName.value.trim());
@@ -115,7 +116,8 @@ function setupConfig() {
       siteName,
       announcement: normalizeText(form.elements.announcement.value.trim()),
       defaultTopic: normalizeText(form.elements.defaultTopic.value),
-      maintenanceMode: form.elements.maintenanceMode.checked
+      maintenanceMode: form.elements.maintenanceMode.checked,
+      tutorEnabled: form.elements.tutorEnabled.checked
     });
     document.querySelector('#config-feedback').textContent = 'Đã lưu cấu hình hệ thống.';
   });

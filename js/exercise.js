@@ -1,4 +1,4 @@
-import { getData, saveData } from './storage.js';
+import { getData, saveData, normalizeText } from './storage.js';
 
 const QUESTIONS = [
   { topic: 'Cung cầu cơ bản', difficulty: 'Cơ bản', question: 'Cho Qd = 100 − 2P và Qs = 20 + 2P. Giá cân bằng P* bằng bao nhiêu?', options: ['10', '20', '30', '40'], answer: 1, steps: ['Tại cân bằng: Qd = Qs.', '100 − 2P = 20 + 2P.', '80 = 4P, do đó P* = 20.'] },
@@ -10,18 +10,36 @@ let currentIndex = 0;
 let score = 0;
 let answered = false;
 let startedAt = Date.now();
+let questions = QUESTIONS;
+let bankTitle = 'Luyện tập cung cầu';
+let finished = false;
+let topicScores = new Map();
+
+const normalizeAnswer = value => normalizeText(String(value ?? '')).trim().toLocaleLowerCase('vi').replace(/\s+/g, ' ');
+const escapeText = value => normalizeText(String(value ?? '')).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+
+export function exerciseFromRecord(record) {
+  if (!record || !String(record.question || '').trim() || !normalizeAnswer(record.correctAnswer)) return null;
+  const options = Array.isArray(record.options) ? record.options.map(String).filter(option => option.trim()) : [];
+  if (!options.length && record.type === 'true-false') options.push('Đúng', 'Sai');
+  const answer = options.findIndex(option => normalizeAnswer(option) === normalizeAnswer(record.correctAnswer));
+  if (options.length && (options.length < 2 || answer < 0)) return null;
+  if (!options.length && !['calculation', 'graph'].includes(record.type)) return null;
+  return { question: record.question, topicId: record.topicId, difficulty: record.difficulty || 'Cơ bản', options, answer,
+    answerText: record.correctAnswer, steps: [record.explanation || 'Chưa có lời giải.'] };
+}
 
 function renderQuestion() {
-  const question = QUESTIONS[currentIndex];
-  document.querySelector('#exercise-progress').textContent = `Câu ${currentIndex + 1} / ${QUESTIONS.length}`;
+  const question = questions[currentIndex];
+  document.querySelector('#exercise-progress').textContent = `Câu ${currentIndex + 1} / ${questions.length}`;
   document.querySelector('#exercise-question').textContent = question.question;
   document.querySelector('#exercise-difficulty').textContent = question.difficulty;
-  document.querySelector('#exercise-options').innerHTML = question.options.map((option, index) => `
+  document.querySelector('#exercise-options').innerHTML = question.options.length ? question.options.map((option, index) => `
     <label class="answer-option" for="answer-${index}">
       <input id="answer-${index}" type="radio" name="answer" value="${index}">
       <span class="option-letter">${String.fromCharCode(65 + index)}</span>
-      <span>${option}</span>
-    </label>`).join('');
+      <span>${escapeText(option)}</span>
+    </label>`).join('') : '<label>Nhập đáp án <input class="select-field" name="answer-text" required autocomplete="off"></label>';
   document.querySelector('#exercise-feedback').innerHTML = '';
   document.querySelector('#submit-answer').hidden = false;
   document.querySelector('#next-question').hidden = true;
@@ -31,42 +49,64 @@ function renderQuestion() {
 function checkAnswer(event) {
   event.preventDefault();
   if (answered) return;
-  const selected = document.querySelector('input[name="answer"]:checked');
+  const question = questions[currentIndex];
+  const selected = question.options.length ? document.querySelector('input[name="answer"]:checked') : document.querySelector('input[name="answer-text"]');
   const feedback = document.querySelector('#exercise-feedback');
-  if (!selected) {
+  if (!selected || !selected.value.trim()) {
     feedback.innerHTML = '<p class="feedback-error">Hãy chọn một đáp án trước khi kiểm tra.</p>';
     return;
   }
   answered = true;
-  const question = QUESTIONS[currentIndex];
-  const correct = Number(selected.value) === question.answer;
+  const correct = question.options.length ? Number(selected.value) === question.answer : normalizeAnswer(selected.value) === normalizeAnswer(question.answerText);
   if (correct) score += 1;
+  const topic = question.topic || 'Chưa phân loại';
+  const tally = topicScores.get(topic) || { topic, correct: 0, total: 0 };
+  tally.total += 1;
+  if (correct) tally.correct += 1;
+  topicScores.set(topic, tally);
   document.querySelectorAll('.answer-option').forEach((option, index) => {
     if (index === question.answer) option.classList.add('answer-correct');
     else if (index === Number(selected.value)) option.classList.add('answer-incorrect');
   });
-  feedback.innerHTML = `<p class="${correct ? 'feedback-correct' : 'feedback-error'}">${correct ? 'Chính xác!' : 'Chưa chính xác.'}</p><ol>${question.steps.map(step => `<li>${step}</li>`).join('')}</ol>`;
+  feedback.innerHTML = `<p class="${correct ? 'feedback-correct' : 'feedback-error'}">${correct ? 'Chính xác!' : 'Chưa chính xác.'}</p><ol>${question.steps.map(step => `<li>${escapeText(step)}</li>`).join('')}</ol>`;
   document.querySelector('#submit-answer').hidden = true;
   document.querySelector('#next-question').hidden = false;
-  document.querySelector('#next-question').textContent = currentIndex === QUESTIONS.length - 1 ? 'Xem kết quả →' : 'Câu tiếp theo →';
+  document.querySelector('#next-question').textContent = currentIndex === questions.length - 1 ? 'Xem kết quả →' : 'Câu tiếp theo →';
 }
 
 function finishExercise() {
+  if (finished) return;
+  finished = true;
   const user = JSON.parse(localStorage.getItem('econplay_currentUser') || 'null');
-  const record = { id: Date.now(), userId: user?.id ?? null, title: 'Luyện tập cung cầu', score, total: QUESTIONS.length, accuracy: Math.round(score / QUESTIONS.length * 100), durationSeconds: Math.round((Date.now() - startedAt) / 1000), submittedAt: new Date().toISOString() };
+  const record = { id: Date.now(), userId: user?.id ?? null, title: bankTitle, score, total: questions.length, accuracy: Math.round(score / questions.length * 100), topicScores: [...topicScores.values()], durationSeconds: Math.round((Date.now() - startedAt) / 1000), submittedAt: new Date().toISOString() };
   saveData('submissions', [...getData('submissions', []), record]);
   document.querySelector('#exercise-form').hidden = true;
   document.querySelector('#exercise-summary').hidden = false;
-  document.querySelector('#final-score').textContent = `${score}/${QUESTIONS.length}`;
+  document.querySelector('#final-score').textContent = `${score}/${questions.length}`;
   document.querySelector('#score-message').textContent = `Độ chính xác ${record.accuracy}%. Kết quả đã được lưu trên thiết bị này.`;
 }
 
 export function setupExercise() {
   const form = document.querySelector('#exercise-form');
   if (!form) return;
+  const bank = document.querySelector('#exercise-bank');
+  const note = document.querySelector('#exercise-bank-note');
+  const topics = getData('topics', []);
+  const teacherQuestions = getData('exercises', []).map(exerciseFromRecord).filter(Boolean)
+    .map(question => ({ ...question, topic: topics.find(topic => Number(topic.id) === Number(question.topicId))?.title || 'Chưa phân loại' }));
+  bank.querySelector('[value="teacher"]').disabled = !teacherQuestions.length;
+  note.textContent = teacherQuestions.length ? `${teacherQuestions.length} câu hợp lệ trong ngân hàng trên thiết bị này.` : 'Chưa có câu hỏi hợp lệ trong ngân hàng giảng viên.';
+  bank.addEventListener('change', () => {
+    questions = bank.value === 'teacher' && teacherQuestions.length ? teacherQuestions : QUESTIONS;
+    bankTitle = questions === QUESTIONS ? 'Luyện tập cung cầu' : 'Ngân hàng giảng viên';
+    currentIndex = 0; score = 0; answered = false; finished = false; topicScores = new Map(); startedAt = Date.now();
+    form.hidden = false;
+    document.querySelector('#exercise-summary').hidden = true;
+    renderQuestion();
+  });
   form.addEventListener('submit', checkAnswer);
   document.querySelector('#next-question').addEventListener('click', () => {
-    if (currentIndex < QUESTIONS.length - 1) { currentIndex += 1; renderQuestion(); }
+    if (currentIndex < questions.length - 1) { currentIndex += 1; renderQuestion(); }
     else finishExercise();
   });
   renderQuestion();

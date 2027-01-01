@@ -1,4 +1,5 @@
 import { createId, deleteRecord, getData, normalizeText, saveData, updateRecord } from './storage.js';
+import { getCurrentUser } from './auth.js';
 
 const COLLECTIONS = {
   concept: { key: 'concepts', title: 'khái niệm' },
@@ -122,8 +123,18 @@ function setupBuilder(type) {
     const required = type === 'exercise' ? ['question', 'correctAnswer', 'explanation'] : ['title', 'description', 'explanation'];
     if (required.some(key => !record[key])) return showFormError(form, 'Vui lòng hoàn thành các trường bắt buộc.');
     if (type === 'exercise') record.options = (record.optionsText || '').split('\n').map(normalizeText).map(option => option.trim()).filter(Boolean);
+    if (type === 'exercise') {
+      if (record.type === 'true-false' && !record.options.length) record.options = ['Đúng', 'Sai'];
+      const normalizeOption = value => normalizeText(String(value)).trim().toLocaleLowerCase('vi');
+      if (record.options.length && (new Set(record.options.map(normalizeOption)).size !== record.options.length ||
+        !record.options.some(option => normalizeOption(option) === normalizeOption(record.correctAnswer)))) {
+        return showFormError(form, 'Các lựa chọn phải khác nhau và chứa đáp án đúng.');
+      }
+      if (record.type === 'multiple-choice' && record.options.length < 2) return showFormError(form, 'Trắc nghiệm cần ít nhất hai lựa chọn.');
+    }
     delete record.optionsText;
     updateRecord(config.key, record);
+    form.querySelector('[data-form-message]').textContent = '';
     resetForm(); renderBuilderList(type);
   });
   const list = document.querySelector(`#${type}-list`);
@@ -154,9 +165,19 @@ function renderGrading() {
   const tbody = document.querySelector('#grading-table-body');
   if (!tbody) return;
   const users = getData('users', []);
-  const exercises = getData('exercises', []);
-  const submissions = getData('submissions', []).sort((a, b) => b.id - a.id);
-  tbody.innerHTML = submissions.map(record => `<tr><td>${safeText(users.find(user => user.id === record.userId)?.name || 'Khách học')}</td><td>${safeText(record.title)}</td><td>${record.score}/${record.total}</td><td><input class="grade-input" type="number" min="0" max="100" value="${record.grade ?? record.accuracy}" aria-label="Điểm số"></td><td><input class="grade-comment" type="text" value="${safeText(record.comment || '')}" placeholder="Nhận xét" aria-label="Nhận xét"></td><td><button class="table-action" data-save-grade="${record.id}">Lưu</button></td></tr>`).join('');
+  const teacher = getCurrentUser();
+  const ownedClasses = getData('classes', []).filter(item => item.teacherId === teacher?.id).map(item => item.id);
+  const submissions = getData('submissions', []).filter(item => item.classId == null || ownedClasses.includes(item.classId)).sort((a, b) => b.id - a.id);
+  tbody.innerHTML = submissions.map(record => `<tr>
+    <td>${safeText(users.find(user => user.id === record.userId)?.name || 'Khách học')}</td>
+    <td>${safeText(record.title)}${record.responses?.length ? `<details><summary>Xem câu trả lời</summary>
+      <ol>${record.responses.map(response => `<li>${safeText(response.question)}<br>
+        Trả lời ${safeText(response.answer)} · Đáp án ${safeText(response.expected)}</li>`).join('')}</ol></details>` : ''}</td>
+    <td>${record.score}/${record.total}</td>
+    <td><input class="grade-input" type="number" min="0" max="100" value="${record.grade ?? record.accuracy}" aria-label="Điểm số"></td>
+    <td><input class="grade-comment" type="text" value="${safeText(record.comment || '')}" placeholder="Nhận xét" aria-label="Nhận xét"></td>
+    <td><button class="table-action" data-save-grade="${record.id}">Lưu</button></td>
+  </tr>`).join('');
   document.querySelector('#grading-empty').hidden = submissions.length > 0;
   document.querySelector('#grading-table-body').onclick = event => {
     const id = Number(event.target.dataset.saveGrade);

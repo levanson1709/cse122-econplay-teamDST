@@ -1,0 +1,123 @@
+[
+  {
+    "id": "micro-1-1", "courseId": "microeconomics", "chapterId": "micro-ch01", "type": "overview",
+    "title": "Khan hiếm và chi phí cơ hội",
+    "objectives": ["Giải thích sự khan hiếm", "Đọc giới hạn khả năng sản xuất"],
+    "sections": [["Khan hiếm", "Nguồn lực có giới hạn trong khi nhu cầu sử dụng nguồn lực có nhiều. Vì vậy mỗi lựa chọn có sự đánh đổi."], ["Chi phí cơ hội", "Chi phí cơ hội là giá trị của phương án tốt nhất bị từ bỏ. Trên đường giới hạn sản xuất, tăng một hàng hóa đòi hỏi giảm hàng hóa khác."]],
+    "formula": "A + 2B ≤ 100",
+    "example": ["Một nguồn lực tạo được 100 A hoặc 50 B.", "Sản xuất thêm 1 B cần từ bỏ 2 A khi dùng hết nguồn lực."],
+    "prediction": ["Khi dùng hết nguồn lực, tăng 1 B trong mô hình cần giảm bao nhiêu A?", ["1", "2", "0"], 1, ["Một B dùng nguồn lực bằng 2 A.", "Đúng. Chi phí cơ hội là 2 A.", "Nguồn lực đã dùng hết."]],
+    "quiz": ["Phương án A = 40, B = 40 có khả thi không?", ["Có", "Không"], 1, "40 + 2 × 40 = 120 nên không khả thi."],
+    "exercise": ["A = 30, B = 20 còn bao nhiêu nguồn lực?", "30", ["30 + 2 × 20 = 70.", "100 − 70 = 30."]]
+  },
+  {
+    "id": "micro-7-1", "courseId": "microeconomics", "chapterId": "micro-ch07", "type": "competition",
+    "title": "Doanh nghiệp cạnh tranh hoàn hảo",
+    "objectives": ["Nhận diện doanh nghiệp chấp nhận giá", "So sánh doanh thu và chi phí cận biên"],
+    "sections": [["Chấp nhận giá", "Doanh nghiệp nhỏ trong thị trường cạnh tranh hoàn hảo xem giá thị trường là cho trước. Doanh thu cận biên bằng giá."], ["Chọn sản lượng", "Với chi phí biến đổi 10Q + Q², chi phí cận biên là 10 + 2Q. Khi giá lớn hơn 10, điều kiện P = MC xác định sản lượng tối ưu trong mô hình."]],
+    "formula": "TR = P × Q; TC = 50 + 10Q + Q²; MC = 10 + 2Q",
+    "example": ["Giá bằng 30.", "30 = 10 + 2Q cho Q = 10; lợi nhuận = 300 − 250 = 50."],
+    "prediction": ["Nếu giá tăng từ 30 lên 34, sản lượng tối ưu thế nào?", ["Tăng", "Giảm", "Không đổi"], 0, ["Đúng. P cao hơn dẫn đến Q tối ưu cao hơn.", "MC tăng theo Q nên giá cao hơn làm Q tăng.", "Điều kiện P = MC cho Q thay đổi."]],
+    "quiz": ["Khi P = 30, MC = 10 + 2Q, Q tối ưu bằng bao nhiêu?", ["10", "15", "30"], 0, "Giải 30 = 10 + 2Q được Q = 10."],
+    "exercise": ["Tính lợi nhuận khi P = 30, Q = 8.", "46", ["TR = 240.", "TC = 50 + 80 + 64 = 194.", "Lợi nhuận = 46."]]
+  },
+  {
+    "id": "micro-8-1", "courseId": "microeconomics", "chapterId": "micro-ch08", "type": "monopoly",
+    "title": "Giá và sản lượng của độc quyền",
+    "objectives": ["Đọc đường cầu nghịch đảo", "Tìm sản lượng khi MR bằng MC"],
+    "sections": [["Quyền lực thị trường", "Doanh nghiệp độc quyền đối diện đường cầu dốc xuống. Bán thêm thường đòi hỏi giảm giá."], ["Tối đa hóa lợi nhuận", "Doanh thu cận biên thấp hơn giá với cầu tuyến tính. Doanh nghiệp chọn Q tại MR = MC rồi đọc giá từ đường cầu."]],
+    "formula": "P = 100 − 2Q; MR = 100 − 4Q; MC = 20 + 2Q",
+    "example": ["Chi phí biến đổi 20Q + Q².", "100 − 4Q = 20 + 2Q cho Q = 13,33 và P ≈ 73,33."],
+    "prediction": ["Với cầu dốc xuống, MR thường so với giá thế nào?", ["Thấp hơn", "Cao hơn", "Luôn bằng"], 0, ["Đúng. Giảm giá để bán thêm ảnh hưởng doanh thu các đơn vị trước.", "MR thấp hơn giá khi cầu dốc xuống.", "MR bằng giá trong trường hợp chấp nhận giá."]],
+    "quiz": ["Từ P = 100 − 2Q, MR bằng gì?", ["100 − 4Q", "100 − 2Q", "20 + 2Q"], 0, "TR = 100Q − 2Q², đạo hàm theo Q là 100 − 4Q."],
+    "exercise": ["Tính giá khi Q = 10.", "80", ["Thay Q = 10 vào P = 100 − 2Q.", "P = 80."]]
+  },
+  {
+    "id": "micro-9-1", "courseId": "microeconomics", "chapterId": "micro-ch09", "type": "externality",
+    "title": "Ngoại tác và hàng hóa công cộng",
+    "objectives": ["Phân biệt chi phí tư nhân và xã hội", "Giải thích động cơ đi nhờ"],
+    "sections": [["Ngoại tác", "Hoạt động của một bên có thể gây chi phí hoặc lợi ích cho người khác ngoài giao dịch. Khi có ngoại tác tiêu cực, chi phí xã hội cao hơn chi phí tư nhân."], ["Hàng hóa công", "Hàng hóa công thuần túy khó loại trừ người sử dụng và việc một người dùng không làm giảm phần của người khác. Động cơ đi nhờ có thể làm đóng góp tự nguyện thấp."]],
+    "formula": "MSC = MPC + chi phí ngoại tác; MSB = MSC tại mức hiệu quả",
+    "example": ["MB = 100 − Q, MPC = 20 + Q, ngoại tác 20.", "Cân bằng tư nhân Q = 40; mức hiệu quả xã hội Q = 30."],
+    "prediction": ["Chi phí ngoại tác dương làm mức hiệu quả so với mức tư nhân thế nào?", ["Thấp hơn", "Cao hơn", "Luôn bằng"], 0, ["Đúng. Chi phí xã hội cao hơn làm giảm Q hiệu quả.", "Chi phí xã hội cao hơn làm giảm Q.", "Hai mức chỉ trùng khi ngoại tác bằng 0."]],
+    "quiz": ["Khi chi phí ngoại tác bằng 20, Q hiệu quả là bao nhiêu?", ["20", "30", "40"], 1, "100 − Q = 20 + Q + 20 cho Q = 30."],
+    "exercise": ["Nếu ngoại tác mỗi đơn vị bằng 40, Q hiệu quả là bao nhiêu?", "20", ["Giải 100 − Q = 60 + Q.", "Q = 20."]]
+  },
+  {
+    "id": "micro-10-1", "courseId": "microeconomics", "chapterId": "micro-ch10", "type": "factors",
+    "title": "Cung cầu trên thị trường lao động",
+    "objectives": ["Đọc tiền lương cân bằng", "Giải thích thay đổi cầu lao động"],
+    "sections": [["Cầu lao động", "Doanh nghiệp thuê lao động dựa trên giá trị sản phẩm cận biên và chi phí thuê. Năng suất cao hơn có thể làm cầu lao động tăng."], ["Cung lao động", "Hộ gia đình phân bổ thời gian giữa làm việc và nghỉ ngơi. Mô hình minh họa giả định cung tăng theo lương."]],
+    "formula": "Ld = 100 − 2w; Ls = 20 + 2w",
+    "example": ["Không có dịch chuyển cầu lao động.", "100 − 2w = 20 + 2w cho w = 20 và L = 60."],
+    "prediction": ["Khi cầu lao động tăng, cung giữ nguyên, lương cân bằng thế nào?", ["Tăng", "Giảm", "Không đổi"], 0, ["Đúng. Cầu dịch phải làm lương cân bằng tăng.", "Lượng cầu cao hơn tại mỗi mức lương đẩy lương lên.", "Giao điểm thay đổi khi cầu dịch chuyển."]],
+    "quiz": ["Với w = 10, lượng cầu lao động bằng bao nhiêu?", ["80", "40", "60"], 0, "100 − 2 × 10 = 80."],
+    "exercise": ["Tính lương cân bằng ban đầu.", "20", ["Đặt 100 − 2w = 20 + 2w.", "80 = 4w nên w = 20."]]
+  },
+  {
+    "id": "macro-1-1", "courseId": "macroeconomics", "chapterId": "macro-ch01", "type": "macroOverview",
+    "title": "Sản lượng thực và danh nghĩa",
+    "objectives": ["Phân biệt giá và lượng", "Tính tăng trưởng thực trong ví dụ một hàng hóa"],
+    "sections": [["Đo sản lượng", "Giá trị danh nghĩa dùng giá của kỳ hiện tại. Giá trị thực dùng giá kỳ gốc để tách thay đổi lượng khỏi thay đổi giá."], ["Tăng trưởng", "Tăng trưởng thực so sánh sản lượng thực giữa hai kỳ. Giá tăng có thể làm GDP danh nghĩa tăng dù lượng không đổi."]],
+    "formula": "GDP danh nghĩa = P hiện tại × Q; GDP thực = P gốc × Q",
+    "example": ["Q tăng từ 100 lên 105, giá từ 10 lên 12.", "GDP thực kỳ này = 1.050, tăng 5%. GDP danh nghĩa = 1.260."],
+    "prediction": ["Nếu chỉ giá tăng, GDP thực theo giá gốc thế nào?", ["Không đổi", "Tăng", "Giảm"], 0, ["Đúng. Giá gốc và lượng đều không đổi.", "GDP danh nghĩa tăng khi giá tăng.", "GDP thực không giảm nếu lượng giữ nguyên."]],
+    "quiz": ["Q = 110 và giá gốc = 10, GDP thực bằng bao nhiêu?", ["1.100", "1.200", "110"], 0, "GDP thực bằng 110 × 10 = 1.100."],
+    "exercise": ["Q tăng từ 100 lên 108, tăng trưởng thực bao nhiêu?", "8%", ["(108 − 100) / 100 × 100% = 8%."]]
+  },
+  {
+    "id": "macro-6-1", "courseId": "macroeconomics", "chapterId": "macro-ch06", "type": "fiscal",
+    "title": "Số nhân trong chính sách tài khóa",
+    "objectives": ["Phân biệt chi tiêu và thuế", "Tính số nhân trong mô hình đơn giản"],
+    "sections": [["Chi tiêu công", "Chi tiêu công tăng có thể làm tổng cầu tăng. Trong mô hình giá cố định, thu nhập tăng dẫn đến tiêu dùng tăng một phần."], ["Thuế", "Thuế gộp tăng làm thu nhập khả dụng giảm. Mức tác động phụ thuộc khuynh hướng tiêu dùng cận biên và các giả định của mô hình."]],
+    "formula": "ΔY = (ΔG − MPC × ΔT) / (1 − MPC)",
+    "example": ["MPC = 0,6 và ΔG = 10, ΔT = 0.", "Số nhân bằng 2,5 và ΔY = 25."],
+    "prediction": ["Khi MPC tăng và vẫn dưới 1, số nhân chi tiêu thế nào?", ["Tăng", "Giảm", "Không đổi"], 0, ["Đúng. 1 / (1 − MPC) tăng.", "Mẫu số giảm khi MPC tăng.", "Số nhân phụ thuộc MPC."]],
+    "quiz": ["MPC = 0,5, số nhân chi tiêu bằng bao nhiêu?", ["2", "0,5", "1"], 0, "1 / (1 − 0,5) = 2."],
+    "exercise": ["MPC = 0,6, ΔG = 8 và ΔT = 0. Tính ΔY.", "20", ["8 / 0,4 = 20."]]
+  },
+  {
+    "id": "macro-7-1", "courseId": "macroeconomics", "chapterId": "macro-ch07", "type": "money",
+    "title": "Tiền gửi và dự trữ ngân hàng",
+    "objectives": ["Hiểu tỷ lệ dự trữ", "Tính số nhân tiền trong mô hình đơn giản"],
+    "sections": [["Dự trữ", "Ngân hàng giữ một phần tiền gửi dưới dạng dự trữ. Mô hình đơn giản giả định không có tiền mặt ngoài ngân hàng và không có dự trữ vượt mức."], ["Số nhân", "Trong giả định này, tổng tiền gửi tối đa bằng tiền gửi ban đầu chia tỷ lệ dự trữ. Thực tế còn phụ thuộc nhu cầu tín dụng và quy định."]],
+    "formula": "Số nhân = 1 / rr; tiền gửi tối đa = D / rr",
+    "example": ["D = 100, rr = 10%.", "Số nhân bằng 10 và tiền gửi tối đa bằng 1.000 trong mô hình."],
+    "prediction": ["Nếu tỷ lệ dự trữ tăng, số nhân lý thuyết thế nào?", ["Giảm", "Tăng", "Không đổi"], 0, ["Đúng. 1 / rr giảm khi rr tăng.", "Mẫu số lớn hơn làm số nhân giảm.", "Số nhân phụ thuộc tỷ lệ dự trữ."]],
+    "quiz": ["rr = 20%, số nhân bằng bao nhiêu?", ["5", "20", "0,2"], 0, "1 / 0,2 = 5."],
+    "exercise": ["D = 50, rr = 10%, tổng tiền gửi tối đa là bao nhiêu?", "500", ["50 / 0,1 = 500."]]
+  },
+  {
+    "id": "macro-8-1", "courseId": "macroeconomics", "chapterId": "macro-ch08", "type": "monetary",
+    "title": "Lãi suất và chính sách tiền tệ",
+    "objectives": ["Giải thích kênh đầu tư", "Đọc tác động lãi suất trong mô hình"],
+    "sections": [["Kênh lãi suất", "Lãi suất ảnh hưởng chi phí vay. Khi chi phí vay tăng, một số dự án đầu tư có thể không còn hấp dẫn."], ["Giới hạn mô hình", "Mô hình giữ các yếu tố khác cố định và dùng hệ số phản ứng giả định. Chính sách thực tế có độ trễ và nhiều kênh truyền dẫn."]],
+    "formula": "I = 180 − 10 × Δr trong mô hình minh họa",
+    "example": ["Lãi suất tăng 1 điểm phần trăm.", "Đầu tư giảm từ 180 xuống 170 theo hệ số giả định."],
+    "prediction": ["Trong mô hình, lãi suất tăng làm đầu tư thế nào?", ["Giảm", "Tăng", "Không đổi"], 0, ["Đúng. Hệ số phản ứng là −10.", "Chi phí vay cao hơn làm đầu tư giảm trong mô hình.", "Đầu tư phụ thuộc lãi suất trong phương trình."]],
+    "quiz": ["Δr = 2 điểm phần trăm, I bằng bao nhiêu?", ["160", "200", "180"], 0, "180 − 10 × 2 = 160."],
+    "exercise": ["Δr = −1, đầu tư bằng bao nhiêu?", "190", ["180 − 10 × (−1) = 190."]]
+  },
+  {
+    "id": "macro-9-1", "courseId": "macroeconomics", "chapterId": "macro-ch09", "type": "growth",
+    "title": "Tăng trưởng và sản lượng bình quân",
+    "objectives": ["Tính tăng trưởng GDP thực", "Tính GDP thực mỗi người"],
+    "sections": [["Tăng trưởng thực", "Tăng trưởng thực đo thay đổi GDP sau khi điều chỉnh giá. Cần dùng cùng năm gốc để so sánh."], ["Bình quân đầu người", "GDP thực mỗi người bằng GDP thực chia dân số. Nếu dân số tăng nhanh hơn GDP thực, sản lượng bình quân có thể giảm."]],
+    "formula": "g = (Y mới / Y cũ − 1) × 100%; y = Y / dân số",
+    "example": ["GDP thực tăng từ 1.000 lên 1.050, dân số từ 100 lên 102.", "GDP tăng 5%, GDP mỗi người tăng khoảng 2,94%."],
+    "prediction": ["GDP thực tăng 2%, dân số tăng 3%. GDP mỗi người thế nào?", ["Giảm", "Tăng", "Không đổi"], 0, ["Đúng. Tỷ lệ 1,02 / 1,03 nhỏ hơn 1.", "Dân số tăng nhanh hơn GDP.", "Hai tốc độ khác nhau làm bình quân thay đổi."]],
+    "quiz": ["GDP tăng từ 100 lên 105, tốc độ bằng bao nhiêu?", ["5%", "105%", "0,5%"], 0, "5 / 100 × 100% = 5%."],
+    "exercise": ["GDP tăng từ 200 lên 220, tăng trưởng bao nhiêu?", "10%", ["20 / 200 × 100% = 10%."]]
+  },
+  {
+    "id": "macro-10-1", "courseId": "macroeconomics", "chapterId": "macro-ch10", "type": "open",
+    "title": "Tỷ giá và cán cân thương mại",
+    "objectives": ["Đọc tỷ giá VND/USD", "Tính xuất khẩu ròng"],
+    "sections": [["Tỷ giá", "Khi số VND đổi một USD tăng, USD đắt hơn tính bằng VND. Cần nêu rõ cách yết tỷ giá."], ["Xuất khẩu ròng", "Xuất khẩu ròng bằng xuất khẩu trừ nhập khẩu. Thay đổi tỷ giá có thể ảnh hưởng lượng giao dịch theo thời gian, tùy độ co giãn."]],
+    "formula": "NX = X − M; giá trị VND = giá trị USD × tỷ giá",
+    "example": ["Xuất 100 USD, nhập 120 USD, tỷ giá 25.000 VND/USD.", "NX = −20 USD = −500.000 VND."],
+    "prediction": ["Nếu tỷ giá VND/USD tăng, một USD đổi được bao nhiêu VND?", ["Nhiều hơn", "Ít hơn", "Không đổi"], 0, ["Đúng. Cách yết này cho biết số VND cho một USD.", "Tỷ giá tăng nghĩa là số VND cho một USD tăng.", "Giá trị quy đổi thay đổi theo tỷ giá."]],
+    "quiz": ["X = 100 USD, M = 120 USD, NX bằng bao nhiêu?", ["−20 USD", "20 USD", "220 USD"], 0, "100 − 120 = −20 USD."],
+    "exercise": ["NX = −20 USD, tỷ giá 25.000 VND/USD. Quy đổi bằng bao nhiêu?", "−500.000 VND", ["−20 × 25.000 = −500.000 VND."]]
+  }
+]

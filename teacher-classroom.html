@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lớp học | EconPlay</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="teacher-classroom-page" data-page="teacher-classroom" data-role-only="teacher">
+  <div data-component="header"></div>
+  <main class="container student-workspace">
+    <a class="text-link" href="teacher-dashboard.html">← Dashboard giảng viên</a>
+    <p class="eyebrow">Giảng dạy</p>
+    <h1 class="workspace-title">Quản lý lớp học</h1>
+    <p class="workspace-intro">Tạo lớp, chọn sinh viên và giao câu hỏi từ ngân hàng trên thiết bị này.</p>
+    <section class="workspace-panel">
+      <h2>Tạo lớp</h2>
+      <form id="class-create-form" class="classroom-form">
+        <label>Tên lớp <input name="title" required maxlength="100"></label>
+        <fieldset><legend>Thành viên</legend><div id="class-students"></div></fieldset>
+        <button class="button button-primary" type="submit">Tạo lớp</button>
+      </form>
+    </section>
+    <section class="workspace-panel">
+      <h2>Lớp và nhiệm vụ</h2>
+      <div id="teacher-class-list"></div>
+      <form id="class-assignment-form" class="classroom-form">
+        <label>Chọn lớp <select name="classId" required></select></label>
+        <label>Tên nhiệm vụ <input name="title" required maxlength="100"></label>
+        <fieldset><legend>Câu hỏi</legend><div id="class-questions"></div></fieldset>
+        <button class="button button-primary" type="submit">Giao nhiệm vụ</button>
+      </form>
+      <p id="class-feedback" aria-live="polite"></p>
+      <a class="text-link" href="teacher-grading.html">Xem và chấm bài nộp →</a>
+    </section>
+  </main>
+  <div data-component="footer"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

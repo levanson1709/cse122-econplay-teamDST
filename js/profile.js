@@ -1,4 +1,5 @@
 import { getData, normalizeData, normalizeText, updateRecord } from './storage.js';
+import { getCurrentUser } from './auth.js';
 
 const ROLE_NAMES = { student: 'Sinh viên', teacher: 'Giảng viên', admin: 'Quản trị viên' };
 const FALLBACK_AVATAR = /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+={0,2}$/i;
@@ -51,7 +52,7 @@ export function setupAccountMenu() {
 }
 
 function currentUser() {
-  try { return normalizeData(JSON.parse(localStorage.getItem('econplay_currentUser'))) || null; } catch { return null; }
+  return getCurrentUser();
 }
 
 export function setupProfilePage() {

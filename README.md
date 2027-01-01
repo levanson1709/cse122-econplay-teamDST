@@ -1,4 +1,4 @@
-# EconPlay — Phase 1–3
+# EconPlay
 
 EconPlay là frontend web application học kinh tế tương tác, được xây dựng bằng HTML semantic, CSS variables và JavaScript modules thuần. Các phase đầu tập trung vào trải nghiệm khách, học tập sinh viên và công cụ giảng viên.
 
@@ -21,13 +21,15 @@ EconPlay là frontend web application học kinh tế tương tác, được xâ
 - Ảnh học tập, thị trường, tài chính và thương mại dùng URL ảnh Unsplash được tối ưu kích thước; các ảnh tải dưới màn hình dùng lazy loading.
 - Danh sách tác giả và nguồn ảnh: `IMAGE_SOURCES.md`.
 - `js/api.js` cung cấp mock API async CRUD để có thể thay bằng backend mà ít sửa phần giao diện.
-- Phân hệ giáo trình có hai lộ trình vi mô/vĩ mô, mỗi lộ trình gồm 10 chương được mô tả trong `data/curriculum.json`; chương 2 vi mô hiện có 4 bài mẫu đầy đủ, quiz, bài tập và lưu tiến độ. Nội dung JSON được nạp trực tiếp ở runtime.
+- Giáo trình vi mô và vĩ mô có nội dung cho cả 20 chương, tổng cộng 23 bài. Bài học có câu hỏi dự đoán, mô phỏng và kiểm tra kiến thức.
+- Không gian khám phá có phòng thí nghiệm, tình huống, trò chơi thị trường, nhập vai, dữ liệu minh họa, bản đồ kiến thức, lộ trình cá nhân, chính sách và trợ giảng theo quy tắc.
+- Giảng viên có thể tạo lớp và giao câu hỏi. Sinh viên nộp bài, xem điểm và nhận xét trên cùng trình duyệt.
 - Mô phỏng cung cầu có đồ thị SVG tương tác; module tính toán riêng kiểm tra các công thức thị trường, CPI, lạm phát, thất nghiệp và GDP.
-- Tài liệu kiến trúc: `FILE_MAP.md`, `DATA_MODEL.md`, `ROUTES_AND_ROLES.md`, `DESIGN_SYSTEM.md`.
+- Báo cáo triển khai và giới hạn nằm trong `docs/econplay-implementation.md`.
 
 ## Chạy local
 
-Mở thư mục `econplay/` bằng VS Code, cài extension Live Server (nếu cần), sau đó mở `index.html` bằng Live Server. Vì dùng JavaScript module, nên chạy qua local server thay vì mở trực tiếp bằng `file://`.
+Mở thư mục `econplay/` bằng VS Code, sau đó mở `index.html` bằng Live Server. Dùng địa chỉ localhost hoặc HTTPS để JavaScript có thể sử dụng Web Crypto cho tài khoản.
 
 ## Tài khoản demo
 
@@ -39,8 +41,12 @@ Mở thư mục `econplay/` bằng VS Code, cài extension Live Server (nếu c�
 
 ## Cấu trúc
 
-`css/style.css` chứa quy tắc dùng chung và giới hạn theo class trang; `css/responsive.css` chứa media queries. `js/` chứa component UI, authentication, storage abstraction, graph/simulation/exercise engine và module giảng viên. `data/` chứa mock data ban đầu và danh mục giáo trình. Các chương ngoài chương 2 vi mô hiện là đề cương, chưa có bài học chi tiết.
+`css/style.css` chứa quy tắc dùng chung và giới hạn theo class trang; `css/responsive.css` chứa media queries. `js/` chứa component UI, authentication, storage abstraction, graph/simulation/exercise engine và module giảng viên. `data/` chứa danh mục và nội dung giáo trình. Xem `docs/econplay-implementation.md` để biết phạm vi và giới hạn.
+
+## Kiểm thử
+
+Chạy `node --test tests/*.test.mjs` từ thư mục dự án với Node.js 24. Các bài kiểm thử kiểm tra mô hình, dữ liệu giáo trình và liên kết HTML.
 
 ## Lưu ý bảo mật
 
-Authentication, profile, phê duyệt giảng viên và phân quyền hiện chỉ là mô phỏng frontend bằng localStorage; người dùng có thể sửa dữ liệu từ trình duyệt. Không dùng để bảo vệ quyền truy cập thật. Production cần API xác thực phía server, lưu mật khẩu đã băm, kiểm tra quyền theo từng request và luồng phê duyệt được ghi nhận phía server.
+Mật khẩu được băm bằng PBKDF2-SHA256 với salt riêng. Dữ liệu mật khẩu cũ được chuyển đổi khi mở qua localhost hoặc HTTPS. Phân quyền và phê duyệt vẫn chạy trong trình duyệt, nơi người dùng có thể sửa localStorage. Khi phát hành thật cần API xác thực, kiểm tra quyền theo từng yêu cầu và lưu luồng phê duyệt phía máy chủ.

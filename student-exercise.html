@@ -10,10 +10,16 @@
 <body class="student-exercise-page" data-page="exercise" data-student-only="true">
   <div data-component="header"></div>
   <main class="container student-workspace exercise-workspace">
-    <p class="eyebrow">Luyện tập · Cung cầu</p>
+    <p class="eyebrow">Luyện tập · Kinh tế</p>
     <h1 class="workspace-title">Kiểm tra <span>mức độ hiểu bài</span></h1>
-    <p class="workspace-intro">Làm từng câu, nhận phản hồi và xem lời giải để hiểu cách tìm cân bằng thị trường.</p>
+    <p class="workspace-intro">Chọn bộ câu hỏi, làm từng câu và xem lời giải sau khi trả lời.</p>
     <section class="workspace-panel exercise-panel">
+      <label class="field-label" for="exercise-bank">Bộ câu hỏi</label>
+      <select class="select-field" id="exercise-bank">
+        <option value="sample">Cung cầu cơ bản</option>
+        <option value="teacher">Ngân hàng giảng viên</option>
+      </select>
+      <p id="exercise-bank-note" class="chart-hint" aria-live="polite"></p>
       <div class="panel-heading"><div><p class="eyebrow" id="exercise-progress">Câu 1 / 3</p><h2 id="exercise-question">Đang tải câu hỏi…</h2></div><span class="difficulty-badge" id="exercise-difficulty">Cơ bản</span></div>
       <form id="exercise-form">
         <div id="exercise-options" class="exercise-options"></div>
